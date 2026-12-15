@@ -13,9 +13,11 @@ type FieldErrors = Partial<Record<"fullName" | "phone" | "email" | "zipCode", st
 
 export function QuoteForm({
   defaultType = "not_sure",
+  defaultZip = "",
   sourcePage,
 }: {
   defaultType?: InsuranceType;
+  defaultZip?: string;
   sourcePage: string;
 }) {
   const submit = useServerFn(submitQuoteRequest);
@@ -60,9 +62,9 @@ export function QuoteForm({
 
   if (mutation.isSuccess && !failed) {
     return (
-      <div role="status" className="rounded-3xl bg-card p-8 text-center shadow-lift sm:p-10">
-        <CheckCircle2 className="mx-auto size-14 text-leaf" aria-hidden />
-        <h3 className="mt-4 text-2xl font-bold text-primary">Thanks — we got your request</h3>
+      <div role="status" className="rounded-2xl border border-border bg-card p-8 text-center shadow-lift sm:p-10">
+        <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden />
+        <h3 className="mt-4 text-2xl font-bold text-foreground">Thanks — we got your request</h3>
         <p className="mt-3 text-muted-foreground">
           A licensed Policy Bear agent will reach out to go over your options. Prefer to talk now?
           Call{" "}
@@ -77,8 +79,8 @@ export function QuoteForm({
 
   const fieldClass = "mt-1.5 h-12 rounded-xl bg-background text-base";
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl bg-card p-6 text-card-foreground shadow-lift sm:p-8">
-      <h3 className="text-2xl font-bold text-primary">Get your free quote</h3>
+    <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-lift sm:p-8">
+      <h3 className="text-2xl font-bold text-foreground">Get your free quote</h3>
       <p className="mt-1.5 text-sm text-muted-foreground">No cost, no obligation, no pressure.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
@@ -93,7 +95,7 @@ export function QuoteForm({
         </div>
         <div>
           <Label htmlFor="q-zip">ZIP code</Label>
-          <Input id="q-zip" name="zipCode" inputMode="numeric" autoComplete="postal-code" maxLength={5} className={fieldClass} aria-invalid={!!errors.zipCode} />
+          <Input id="q-zip" name="zipCode" defaultValue={defaultZip} inputMode="numeric" autoComplete="postal-code" maxLength={5} className={fieldClass} aria-invalid={!!errors.zipCode} />
           {errors.zipCode ? <p className="mt-1 text-sm text-destructive">{errors.zipCode}</p> : null}
         </div>
         <div className="sm:col-span-2">
@@ -133,7 +135,7 @@ export function QuoteForm({
       <button
         type="submit"
         disabled={mutation.isPending}
-        className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-sun px-6 py-3.5 text-base font-bold text-sun-foreground shadow-soft transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+        className="mt-6 inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl btn-sun px-6 py-3.5 text-base font-bold  transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
       >
         {mutation.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
         {mutation.isPending ? "Sending…" : "Request My Free Quote"}

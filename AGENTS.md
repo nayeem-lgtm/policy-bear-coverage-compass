@@ -35,3 +35,5 @@ use the editor.
 - Business contact details and insurance types come from `src/lib/site.ts`. Why: one place to update them.
 - Quote requests: `QuoteForm` -> `submitQuoteRequest` (`src/lib/quotes.functions.ts`) -> `quote_requests` table via the admin client, then `notifyOwner`. The table has no public access. Why: leads must be stored before any email is attempted.
 - Mascot images are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
+- Every page top is `PageHero` (photo band + overlapping `QuickQuote` card); `QuickQuote` hands type and ZIP to `/contact` as optional search params that prefill `QuoteForm`. Why: one quote path, started from any page.
+- Visual tokens and the `marker` / `btn-sun` utilities live in `src/styles.css`; headings and body share one font token. Why: the look follows the final-expense reference and must stay consistent.

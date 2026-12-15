@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Phone, Star } from "lucide-react";
+import { ArrowUpRight, Check, Phone, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Accordion,
@@ -9,90 +9,64 @@ import {
 } from "@/components/ui/accordion";
 import { site, type InsuranceType } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { QuickQuote } from "./QuickQuote";
 import { QuoteForm } from "./QuoteForm";
 
 export function SectionHeading({
   eyebrow,
   title,
   intro,
-  onDark = false,
   align = "center",
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
-  onDark?: boolean;
   align?: "center" | "left";
 }) {
   return (
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
       {eyebrow ? (
-        <p className={cn("text-sm font-bold uppercase tracking-[0.14em]", onDark ? "text-sun" : "text-leaf-foreground/70")}>
-          <span className={cn(!onDark && "rounded-full bg-leaf/25 px-3 py-1 text-primary")}>{eyebrow}</span>
-        </p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">{eyebrow}</p>
       ) : null}
-      <h2 className={cn("mt-4 text-3xl font-bold leading-tight sm:text-4xl", onDark ? "text-primary-foreground" : "text-primary")}>
-        {title}
-      </h2>
-      {intro ? (
-        <p className={cn("mt-4 text-lg leading-relaxed", onDark ? "text-primary-foreground/80" : "text-muted-foreground")}>
-          {intro}
-        </p>
-      ) : null}
+      <h2 className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-[2.5rem]">{title}</h2>
+      {intro ? <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{intro}</p> : null}
     </div>
   );
 }
 
-/** Mascot picture inside the brand's shield silhouette with a yellow edge. */
-export function ShieldImage({
-  src,
-  alt,
-  priority = false,
-  className,
-}: {
-  src: string;
-  alt: string;
-  priority?: boolean;
-  className?: string;
-}) {
-  return (
-    <div className={cn("relative aspect-square w-full", className)}>
-      <div className="shield-shape absolute inset-0 translate-x-3 translate-y-3 bg-sun" aria-hidden />
-      <img
-        src={src}
-        alt={alt}
-        width={900}
-        height={900}
-        {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
-        className="shield-shape relative size-full object-cover"
-      />
-    </div>
-  );
-}
-
-export function PrimaryCta({ children = "Start My Free Quote" }: { children?: ReactNode }) {
+export function PrimaryCta({ children = "Get my free quote" }: { children?: ReactNode }) {
   return (
     <Link
       to="/contact"
       hash="quote"
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-sun px-7 py-3.5 text-base font-bold text-sun-foreground shadow-soft transition-transform hover:-translate-y-0.5"
+      className="btn-sun inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-base font-bold transition-transform hover:-translate-y-0.5"
     >
       {children}
-      <ArrowRight className="size-4" aria-hidden />
     </Link>
   );
 }
 
-export function CallCta({ onDark = true }: { onDark?: boolean }) {
+/** Dark pill with a yellow icon circle, as on the final-expense page. */
+export function ExploreCta({ children = "Explore coverage" }: { children?: ReactNode }) {
+  return (
+    <Link
+      to="/contact"
+      hash="quote"
+      className="inline-flex shrink-0 items-center gap-3 rounded-full bg-navy-deep py-3 pl-3.5 pr-7 text-base font-bold text-primary-foreground shadow-lift transition-transform hover:-translate-y-0.5"
+    >
+      <span className="grid size-9 place-items-center rounded-full bg-sun text-sun-foreground">
+        <ArrowUpRight className="size-5" aria-hidden />
+      </span>
+      {children}
+    </Link>
+  );
+}
+
+export function CallCta() {
   return (
     <a
       href={site.phoneHref}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full border-2 px-7 py-3 text-base font-bold transition-colors",
-        onDark
-          ? "border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10"
-          : "border-primary/25 text-primary hover:bg-accent",
-      )}
+      className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary/25 px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-accent"
     >
       <Phone className="size-4" aria-hidden />
       Call {site.phoneDisplay}
@@ -100,67 +74,77 @@ export function CallCta({ onDark = true }: { onDark?: boolean }) {
   );
 }
 
-export function Rating({ onDark = true }: { onDark?: boolean }) {
+export function Rating() {
   return (
-    <div className={cn("flex items-center gap-3 text-sm", onDark ? "text-primary-foreground/85" : "text-muted-foreground")}>
+    <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground">
       <span className="flex gap-0.5" aria-hidden>
         {[0, 1, 2, 3, 4].map((i) => (
           <Star key={i} className="size-4 fill-sun text-sun" />
         ))}
       </span>
       <span>
-        Rated <strong className={onDark ? "text-primary-foreground" : "text-primary"}>4.8/5</strong> by our customers
+        Rated <strong className="text-foreground">4.8/5</strong> by our customers
       </span>
     </div>
   );
 }
 
+/** Photo band with a centered headline and the quote starter card overlapping it. */
 export function PageHero({
-  eyebrow,
   title,
+  accent,
   intro,
+  photo,
   points,
-  image,
-  imageAlt,
-  children,
+  defaultType,
 }: {
-  eyebrow: string;
   title: string;
+  accent: string;
   intro: string;
+  photo: string;
   points: readonly string[];
-  image: string;
-  imageAlt: string;
-  children?: ReactNode;
+  defaultType?: InsuranceType;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
-      <div className="absolute -left-40 -top-40 -z-10 size-[34rem] rounded-full bg-teal/20 blur-3xl" aria-hidden />
-      <div className="absolute -bottom-52 right-0 -z-10 size-[30rem] rounded-full bg-leaf/15 blur-3xl" aria-hidden />
-      <div className="container-page grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
-        <div>
-          <p className="inline-flex rounded-full bg-primary-foreground/10 px-4 py-1.5 text-sm font-semibold text-sun">
-            {eyebrow}
-          </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.12] sm:text-5xl lg:text-[3.5rem]">{title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/85">{intro}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <PrimaryCta />
-            <CallCta />
-          </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-primary-foreground/90">
-            {points.map((p) => (
-              <li key={p} className="flex items-center gap-2">
-                <Check className="size-4 text-leaf" aria-hidden />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-7">
-            <Rating />
-          </div>
-          {children}
+    <section className="bg-linear-to-b from-surface to-background pb-14">
+      <div className="relative isolate overflow-hidden bg-navy-deep">
+        <img
+          src={photo}
+          alt=""
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 size-full object-cover object-[center_25%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy-deep/75 via-navy-deep/60 to-navy-deep/80" aria-hidden />
+        <div className="container-page pb-40 pt-14 text-center sm:pb-44 sm:pt-16">
+          <h1 className="mx-auto max-w-4xl text-4xl font-extrabold leading-[1.1] text-primary-foreground sm:text-5xl lg:text-[3.25rem]">
+            {title}
+            <span className="text-sun">{accent}</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-primary-foreground/90 sm:text-xl">{intro}</p>
         </div>
-        <ShieldImage src={image} alt={imageAlt} priority className="mx-auto max-w-sm lg:max-w-md" />
+      </div>
+      <div className="container-page -mt-28 sm:-mt-32">
+        <div className="relative">
+          <QuickQuote {...(defaultType ? { defaultType } : {})} />
+        </div>
+        <p className="mx-auto mt-9 max-w-xl text-center text-lg font-medium leading-relaxed text-foreground sm:text-xl">
+          Real <span className="font-bold text-primary">licensed agents</span> with{" "}
+          <mark className="marker bg-transparent text-foreground">100% free help</mark> and{" "}
+          <mark className="marker bg-transparent text-foreground">no sales pressure</mark>.
+        </p>
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-muted-foreground">
+          {points.map((p) => (
+            <li key={p} className="flex items-center gap-2">
+              <Check className="size-4 text-primary" aria-hidden />
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4">
+          <Rating />
+        </div>
       </div>
     </section>
   );
@@ -168,23 +152,54 @@ export function PageHero({
 
 export type Faq = { q: string; a: string };
 
-export function FaqSection({ title, intro, faqs }: { title: string; intro?: string; faqs: readonly Faq[] }) {
+export function FaqSection({
+  title,
+  faqs,
+  image,
+  imageAlt,
+  ctaWord = "insurance",
+}: {
+  title: string;
+  faqs: readonly Faq[];
+  image: string;
+  imageAlt: string;
+  ctaWord?: string;
+}) {
   return (
-    <section className="py-20">
-      <div className="container-page">
-        <SectionHeading eyebrow="FAQ" title={title} {...(intro ? { intro } : {})} />
-        <Accordion type="single" collapsible className="mx-auto mt-10 max-w-3xl space-y-3">
-          {faqs.map((f, i) => (
-            <AccordionItem key={f.q} value={`faq-${i}`} className="rounded-2xl border border-border bg-card px-5 shadow-xs">
-              <AccordionTrigger className="py-5 text-base font-semibold text-primary hover:no-underline">
-                {f.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-base leading-relaxed text-muted-foreground">
-                {f.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+    <section className="border-t border-border bg-surface py-16">
+      <div className="container-page max-w-5xl">
+        <div className="grid items-start gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+          <img
+            src={image}
+            alt={imageAlt}
+            width={900}
+            height={900}
+            loading="lazy"
+            className="mx-auto aspect-square w-full max-w-xs rounded-3xl object-cover shadow-soft md:sticky md:top-28 md:max-w-none"
+          />
+          <div>
+            <h2 className="text-3xl font-bold text-foreground">{title}</h2>
+            <Accordion type="single" collapsible className="mt-8 border-t border-border">
+              {faqs.map((f, i) => (
+                <AccordionItem key={f.q} value={`faq-${i}`} className="border-b border-border">
+                  <AccordionTrigger className="py-5 text-base font-semibold text-foreground hover:no-underline [&>svg]:text-primary">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base leading-relaxed text-muted-foreground">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-border pt-8 sm:flex-row sm:items-center">
+          <p className="text-xl font-bold text-foreground sm:text-2xl">
+            Find a starting point for your{" "}
+            <mark className="marker bg-transparent text-foreground">{ctaWord}</mark> coverage.
+          </p>
+          <ExploreCta />
+        </div>
       </div>
     </section>
   );
@@ -213,7 +228,7 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="bg-mint py-20">
+    <section className="py-20">
       <div className="container-page">
         <SectionHeading
           eyebrow="Reviews"
@@ -222,7 +237,7 @@ export function Testimonials() {
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {testimonials.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-3xl bg-card p-7 shadow-soft">
+            <figure key={t.name} className="flex flex-col rounded-2xl border border-border bg-card p-7">
               <div className="flex gap-0.5" aria-label="5 out of 5 stars">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="size-4 fill-sun text-sun" aria-hidden />
@@ -230,11 +245,11 @@ export function Testimonials() {
               </div>
               <blockquote className="mt-4 flex-1 text-base leading-relaxed text-foreground/85">“{t.quote}”</blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-full bg-primary font-display text-lg font-bold text-primary-foreground" aria-hidden>
+                <span className="grid size-11 place-items-center rounded-full bg-accent text-lg font-bold text-primary" aria-hidden>
                   {t.name.charAt(0)}
                 </span>
                 <span>
-                  <span className="block font-semibold text-primary">{t.name}</span>
+                  <span className="block font-semibold text-foreground">{t.name}</span>
                   <span className="block text-sm text-muted-foreground">{t.role}</span>
                 </span>
               </figcaption>
@@ -250,27 +265,28 @@ export function QuoteSection({
   title,
   intro,
   defaultType,
+  defaultZip,
   sourcePage,
 }: {
   title: string;
   intro: string;
   defaultType?: InsuranceType;
+  defaultZip?: string;
   sourcePage: string;
 }) {
   return (
-    <section id="quote" className="relative isolate scroll-mt-24 overflow-hidden bg-primary py-20 text-primary-foreground">
-      <div className="absolute -right-32 -top-32 -z-10 size-[28rem] rounded-full bg-teal/25 blur-3xl" aria-hidden />
+    <section id="quote" className="scroll-mt-28 border-y border-border bg-linear-to-b from-accent/70 to-surface py-20">
       <div className="container-page grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <SectionHeading eyebrow="Free quote" title={title} intro={intro} onDark align="left" />
-          <ul className="mt-8 space-y-4 text-base text-primary-foreground/90">
+          <SectionHeading eyebrow="Free quote" title={title} intro={intro} align="left" />
+          <ul className="mt-8 space-y-4 text-base text-foreground/90">
             {[
               "100% free — we're paid by the insurance companies, never by you",
               "A licensed agent compares options for your situation",
               "No obligation and no pushy follow-ups",
             ].map((p) => (
               <li key={p} className="flex gap-3">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-leaf text-leaf-foreground">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
                   <Check className="size-4" aria-hidden />
                 </span>
                 {p}
@@ -281,7 +297,11 @@ export function QuoteSection({
             <CallCta />
           </div>
         </div>
-        <QuoteForm sourcePage={sourcePage} {...(defaultType ? { defaultType } : {})} />
+        <QuoteForm
+          sourcePage={sourcePage}
+          {...(defaultType ? { defaultType } : {})}
+          {...(defaultZip ? { defaultZip } : {})}
+        />
       </div>
     </section>
   );
@@ -313,11 +333,11 @@ export function HowItWorks() {
         />
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative rounded-3xl border border-border bg-card p-7 shadow-xs">
-              <span className="grid size-12 place-items-center rounded-2xl bg-sun font-display text-xl font-bold text-sun-foreground">
+            <li key={s.title} className="rounded-2xl border border-border bg-card p-7">
+              <span className="grid size-11 place-items-center rounded-xl bg-primary text-lg font-extrabold text-primary-foreground">
                 {i + 1}
               </span>
-              <h3 className="mt-5 text-xl font-bold text-primary">{s.title}</h3>
+              <h3 className="mt-5 text-xl font-bold text-foreground">{s.title}</h3>
               <p className="mt-2.5 leading-relaxed text-muted-foreground">{s.text}</p>
             </li>
           ))}

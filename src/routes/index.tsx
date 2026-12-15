@@ -3,6 +3,7 @@ import { ArrowRight, Car, Check, HeartPulse, Umbrella, X } from "lucide-react";
 import autoBear from "@/assets/bear-auto.webp.asset.json";
 import healthBear from "@/assets/bear-health.webp.asset.json";
 import heroBear from "@/assets/bear-hero.webp.asset.json";
+import homePhoto from "@/assets/photo-home.webp.asset.json";
 import lifeBear from "@/assets/bear-life.webp.asset.json";
 import {
   FaqSection,
@@ -125,15 +126,14 @@ function Index() {
   return (
     <>
       <PageHero
-        eyebrow="Health · Life · Auto"
-        title="You need an advocate, not a salesperson"
-        intro="Licensed agents guiding you through health, life and auto insurance — with clarity, not confusion. No jargon, no pressure, just support."
+        title="You need an advocate, "
+        accent="not a salesperson."
+        intro="Licensed agents guiding you through health, life and auto insurance — with clarity, not confusion."
         points={["Personalized plans", "100% free help", "Licensed in all 50 states"]}
-        image={heroBear.url}
-        imageAlt="Policy Bear mascot, a friendly bear in a teal suit holding a clipboard"
+        photo={homePhoto.url}
       />
 
-      <section className="py-20">
+      <section className="pb-20 pt-6">
         <div className="container-page">
           <SectionHeading
             eyebrow="What we cover"
@@ -145,7 +145,7 @@ function Index() {
               <Link
                 key={p.to}
                 to={p.to}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-transform hover:-translate-y-1.5"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-transform hover:-translate-y-1.5"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
@@ -156,22 +156,22 @@ function Index() {
                     loading="lazy"
                     className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute left-5 top-5 grid size-12 place-items-center rounded-2xl bg-card text-primary shadow-soft">
+                  <span className="absolute left-5 top-5 grid size-12 place-items-center rounded-xl bg-card text-primary shadow-soft">
                     <p.icon className="size-6" aria-hidden />
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-7">
-                  <h3 className="text-2xl font-bold text-primary">{p.name}</h3>
+                  <h3 className="text-2xl font-bold text-foreground">{p.name}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{p.text}</p>
                   <ul className="mt-5 flex-1 space-y-2.5">
                     {p.points.map((pt) => (
                       <li key={pt} className="flex items-center gap-2.5 text-sm font-medium text-foreground/85">
-                        <Check className="size-4 shrink-0 text-leaf" aria-hidden />
+                        <Check className="size-4 shrink-0 text-primary" aria-hidden />
                         {pt}
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-6 inline-flex items-center gap-2 font-bold text-primary">
+                  <span className="mt-6 inline-flex items-center gap-2 font-bold text-foreground">
                     Explore {p.name.toLowerCase().replace("aca", "ACA")}
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                   </span>
@@ -182,15 +182,15 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-mint py-16">
+      <section className="border-y border-border bg-surface py-16">
         <div className="container-page">
-          <h2 className="text-center text-3xl font-bold text-primary sm:text-4xl">
+          <h2 className="text-center text-3xl font-bold text-foreground sm:text-4xl">
             Here's why Policy Bear is your trusted advocate
           </h2>
           <dl className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-3xl bg-card p-6 text-center shadow-soft">
-                <dd className="font-display text-4xl font-black text-primary sm:text-5xl">{s.value}</dd>
+              <div key={s.label} className="rounded-2xl border border-border bg-card p-6 text-center">
+                <dd className="font-display text-4xl font-extrabold text-foreground sm:text-5xl">{s.value}</dd>
                 <dt className="mt-2 text-sm font-medium text-muted-foreground">{s.label}</dt>
               </div>
             ))}
@@ -205,17 +205,17 @@ function Index() {
             title="Why Policy Bear stands out"
             intro="See how we put your needs first — not profits."
           />
-          <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl border border-border shadow-soft">
-            <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] bg-primary text-sm font-bold uppercase tracking-wider text-primary-foreground md:grid">
+          <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-border">
+            <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] bg-navy-deep text-sm font-bold uppercase tracking-wider text-primary-foreground md:grid">
               <div className="p-5">Features & services</div>
-              <div className="bg-leaf p-5 text-leaf-foreground">Policy Bear</div>
+              <div className="bg-sun p-5 text-sun-foreground">Policy Bear</div>
               <div className="p-5 text-primary-foreground/75">Other providers</div>
             </div>
             {comparison.map((row) => (
               <div key={row.feature} className="grid border-t border-border bg-card first:border-t-0 md:grid-cols-[1fr_1.3fr_1.3fr]">
-                <div className="p-5 font-display text-lg font-bold text-primary">{row.feature}</div>
-                <div className="flex gap-3 bg-leaf/10 p-5 text-foreground/90">
-                  <Check className="mt-0.5 size-5 shrink-0 text-leaf" aria-hidden />
+                <div className="p-5 font-display text-lg font-bold text-foreground">{row.feature}</div>
+                <div className="flex gap-3 bg-accent/60 p-5 text-foreground/90">
+                  <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
                   <span><span className="sr-only">Policy Bear: </span>{row.us}</span>
                 </div>
                 <div className="flex gap-3 p-5 text-muted-foreground">
@@ -228,9 +228,9 @@ function Index() {
         </div>
       </section>
 
-      <div className="bg-mint">
-        <HowItWorks />
-      </div>
+      <HowItWorks />
+
+      <Testimonials />
 
       <QuoteSection
         title="Let's find your best coverage"
@@ -238,12 +238,11 @@ function Index() {
         sourcePage="Home"
       />
 
-      <Testimonials />
-
       <FaqSection
-        title="Frequently asked questions"
-        intro="Answers to common questions about Policy Bear and how we work."
+        title="Policy Bear questions, answered."
         faqs={faqs}
+        image={heroBear.url}
+        imageAlt="Policy Bear mascot, a friendly bear in a blue suit holding a clipboard"
       />
     </>
   );

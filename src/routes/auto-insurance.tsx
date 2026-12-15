@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import photo from "@/assets/photo-auto.webp.asset.json";
 import bear from "@/assets/bear-auto.webp.asset.json";
 import { ProductPage, type ProductContent } from "@/components/site/ProductPage";
 
@@ -21,11 +22,12 @@ export const Route = createFileRoute("/auto-insurance")({
 });
 
 const content: ProductContent = {
-  eyebrow: "Auto Insurance",
-  title: "Car insurance that has your back on every road",
+  title: "Car insurance that ",
+  accent: "has your back.",
   intro:
     "Whether you want to meet your state's requirements or fully protect a new car, we compare coverage for you and explain exactly what you're paying for.",
   points: ["Coverage compared for you", "100% free guidance", "Licensed in all 50 states"],
+  photo: photo.url,
   image: bear.url,
   imageAlt: "Policy Bear mascot leaning on a navy blue car and holding car keys",
   options: {
@@ -66,6 +68,7 @@ const content: ProductContent = {
     ],
   },
   faqTitle: "Auto insurance questions",
+  faqWord: "auto",
   faqs: [
     { q: "How much auto insurance do I need?", a: "Every state sets its own minimums, but the minimum is often not enough to protect you after a serious accident. Your agent will explain your state's requirements and what extra protection is worth considering." },
     { q: "What does \"full coverage\" mean?", a: "It usually means liability plus collision and comprehensive coverage, so both other people and your own car are protected. Lenders typically require it on financed or leased vehicles." },

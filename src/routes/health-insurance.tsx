@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Eye, Hospital, Smile, Stethoscope } from "lucide-react";
+import photo from "@/assets/photo-health.webp.asset.json";
 import bear from "@/assets/bear-health.webp.asset.json";
 import { SectionHeading } from "@/components/site/sections";
 import { ProductPage, type ProductContent } from "@/components/site/ProductPage";
@@ -23,11 +24,12 @@ export const Route = createFileRoute("/health-insurance")({
 });
 
 const content: ProductContent = {
-  eyebrow: "ACA Health Insurance",
-  title: "Affordable health coverage, explained by someone on your side",
+  title: "Affordable health coverage, ",
+  accent: "made clear.",
   intro:
     "Your income, ZIP code and age all shape your Marketplace options, pricing and savings. We help you compare plans, find the subsidies you qualify for and enroll with confidence.",
   points: ["Subsidy & savings help", "100% free guidance", "Licensed in all 50 states"],
+  photo: photo.url,
   image: bear.url,
   imageAlt: "Policy Bear mascot wearing a stethoscope and holding a heart with a medical cross",
   options: {
@@ -68,6 +70,7 @@ const content: ProductContent = {
     ],
   },
   faqTitle: "Health insurance questions",
+  faqWord: "health",
   faqs: [
     { q: "Who qualifies for ACA health insurance?", a: "Most U.S. citizens and lawfully present residents who don't have affordable coverage through an employer or a government program can buy a Marketplace plan. Whether you get financial help depends on your household income and size — an agent can check this with you for free." },
     { q: "Can I really get an ACA plan for $0 a month?", a: "Depending on your income, household size and where you live, some people qualify for plans with very low or even $0 monthly premiums after subsidies. We'll check exactly what you qualify for." },
@@ -93,7 +96,7 @@ const supplemental = [
 function Page() {
   return (
     <ProductPage content={content}>
-      <section id="supplemental" className="scroll-mt-24 bg-mint py-20">
+      <section id="supplemental" className="scroll-mt-28 py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow="Supplemental plans"
@@ -102,11 +105,11 @@ function Page() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {supplemental.map((s) => (
-              <article key={s.title} className="rounded-3xl bg-card p-7 shadow-soft">
-                <span className="grid size-12 place-items-center rounded-2xl bg-leaf/20 text-primary">
+              <article key={s.title} className="rounded-2xl border border-border bg-card p-7">
+                <span className="grid size-12 place-items-center rounded-2xl bg-accent text-primary">
                   <s.icon className="size-6" aria-hidden />
                 </span>
-                <h3 className="mt-5 text-xl font-bold text-primary">{s.title}</h3>
+                <h3 className="mt-5 text-xl font-bold text-foreground">{s.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted-foreground">{s.text}</p>
               </article>
             ))}

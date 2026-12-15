@@ -1,55 +1,64 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
 import { Logo } from "./Logo";
 
 const links = [
-  { to: "/health-insurance", label: "Health" },
-  { to: "/life-insurance", label: "Life" },
-  { to: "/auto-insurance", label: "Auto" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/health-insurance", label: "Health", full: "Health Insurance" },
+  { to: "/life-insurance", label: "Life", full: "Life Insurance" },
+  { to: "/auto-insurance", label: "Auto", full: "Auto Insurance" },
+  { to: "/about", label: "About", full: "About Us" },
+  { to: "/contact", label: "Contact", full: "Contact Us" },
 ] as const;
+
+/** "Want To Speak Live?" call block used in the header. */
+export function HeaderCall() {
+  return (
+    <a
+      href={site.phoneHref}
+      aria-label={`Call PolicyBear at ${site.phoneDisplay}`}
+      className="group flex flex-col items-end whitespace-nowrap text-right leading-tight"
+    >
+      <span className="hidden text-xs font-semibold text-foreground sm:block sm:text-sm">
+        Want To Speak Live?
+      </span>
+      <strong className="text-base font-extrabold tracking-tight text-primary group-hover:underline sm:text-[1.7rem] sm:leading-8">
+        {site.phoneDisplay}
+      </strong>
+      <span className="mt-0.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground sm:text-xs">
+        <span className="size-1.5 rounded-full bg-leaf ring-4 ring-leaf/20" aria-hidden />
+        Licensed Agents Available
+      </span>
+    </a>
+  );
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="container-page flex h-18 items-center justify-between gap-4 py-3">
-        <Link to="/" aria-label="Policy Bear home" onClick={() => setOpen(false)}>
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="container-page flex h-[78px] items-center gap-2 sm:h-[94px] sm:gap-4 lg:gap-8">
+        <Link to="/" aria-label="PolicyBear home" onClick={() => setOpen(false)} className="shrink-0">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="ml-4 hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="rounded-full px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-accent"
-              activeProps={{ className: "bg-accent" }}
+              className="rounded-lg px-3.5 py-2 text-[15px] font-semibold text-foreground transition-colors hover:bg-accent hover:text-primary"
+              activeProps={{ className: "text-primary bg-accent" }}
             >
               {l.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <a
-            href={site.phoneHref}
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-primary hover:bg-accent md:inline-flex"
-          >
-            <Phone className="size-4" aria-hidden />
-            {site.phoneDisplay}
-          </a>
-          <Link
-            to="/contact"
-            hash="quote"
-            className="hidden rounded-full bg-leaf px-5 py-2.5 text-sm font-bold text-leaf-foreground shadow-soft transition-transform hover:-translate-y-0.5 sm:inline-flex"
-          >
-            Get a Free Quote
-          </Link>
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <HeaderCall />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full text-primary hover:bg-accent lg:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-lg border border-border text-foreground hover:bg-accent lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -66,22 +75,19 @@ export function Header() {
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-primary hover:bg-accent"
+                className="rounded-lg px-4 py-3 text-base font-semibold text-foreground hover:bg-accent"
               >
-                {l.label} {l.to.endsWith("insurance") ? "Insurance" : ""}
+                {l.full}
               </Link>
             ))}
             <Link
               to="/contact"
               hash="quote"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-leaf px-5 py-3 text-center text-base font-bold text-leaf-foreground"
+              className="btn-sun mt-2 rounded-xl px-5 py-3.5 text-center text-base font-bold"
             >
-              Get a Free Quote
+              Get my free quote
             </Link>
-            <a href={site.phoneHref} className="px-4 py-3 text-center text-sm font-semibold text-primary">
-              Or call {site.phoneDisplay}
-            </a>
           </div>
         </nav>
       ) : null}

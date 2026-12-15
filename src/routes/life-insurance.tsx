@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import photo from "@/assets/photo-life.webp.asset.json";
 import bear from "@/assets/bear-life.webp.asset.json";
 import { ProductPage, type ProductContent } from "@/components/site/ProductPage";
 
@@ -21,11 +22,12 @@ export const Route = createFileRoute("/life-insurance")({
 });
 
 const content: ProductContent = {
-  eyebrow: "Life Insurance",
-  title: "Protect the people who count on you",
+  title: "Protect the people ",
+  accent: "who count on you.",
   intro:
     "Life insurance doesn't have to be complicated or uncomfortable. We help you work out how much coverage your family would actually need and compare policies that fit your budget.",
   points: ["Coverage sized to your family", "100% free guidance", "Licensed in all 50 states"],
+  photo: photo.url,
   image: bear.url,
   imageAlt: "Policy Bear mascot holding a yellow umbrella over a small family home",
   options: {
@@ -66,6 +68,7 @@ const content: ProductContent = {
     ],
   },
   faqTitle: "Life insurance questions",
+  faqWord: "life insurance",
   faqs: [
     { q: "How much life insurance do I need?", a: "It depends on your income, debts, the people who depend on you and what you'd want covered — like a mortgage or college costs. A Policy Bear agent can walk through the numbers with you for free." },
     { q: "What's the difference between term and whole life?", a: "Term life covers you for a set period and usually costs less. Whole life is permanent coverage that also builds cash value, and typically costs more. Many people choose term for the years their family needs the most protection." },

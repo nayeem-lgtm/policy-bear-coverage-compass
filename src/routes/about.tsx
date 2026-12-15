@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HandHeart, Lightbulb, MessageCircleHeart, ShieldCheck } from "lucide-react";
-import bear from "@/assets/bear-hero.webp.asset.json";
+import photo from "@/assets/photo-home.webp.asset.json";
 import { HowItWorks, PageHero, QuoteSection, SectionHeading, Testimonials } from "@/components/site/sections";
 
 const title = "About Policy Bear | Your Insurance Advocate";
@@ -38,12 +38,11 @@ function Page() {
   return (
     <>
       <PageHero
-        eyebrow="About Policy Bear"
-        title="We don't just sell policies, we solve your problems"
-        intro="Affordable, expert-backed health, life and auto insurance that works for you — from licensed agents who treat you like family."
+        title="We don't just sell policies, "
+        accent="we solve problems."
+        intro="Affordable, expert-backed health, life and auto insurance from licensed agents who treat you like family."
         points={["Licensed in all 50 states", "100% free help", "Personalized plans"]}
-        image={bear.url}
-        imageAlt="Policy Bear mascot, a friendly bear in a teal suit holding a clipboard"
+        photo={photo.url}
       />
 
       <section className="py-20">
@@ -57,16 +56,16 @@ function Page() {
             </p>
           </div>
           <div className="grid gap-5">
-            <article className="rounded-3xl border border-border bg-card p-7 shadow-xs">
-              <h3 className="text-xl font-bold text-primary">The problem</h3>
+            <article className="rounded-2xl border border-border bg-card p-7">
+              <h3 className="text-xl font-bold text-foreground">The problem</h3>
               <p className="mt-2.5 leading-relaxed text-muted-foreground">
                 It's rarely the insurance itself — it's the process. People don't give up on coverage
                 because they don't need it. They give up because the system makes it hard to
                 understand.
               </p>
             </article>
-            <article className="rounded-3xl bg-leaf/15 p-7">
-              <h3 className="text-xl font-bold text-primary">Our solution</h3>
+            <article className="rounded-2xl bg-accent p-7">
+              <h3 className="text-xl font-bold text-foreground">Our solution</h3>
               <p className="mt-2.5 leading-relaxed text-foreground/80">
                 We simplify it. From comparing options to enrolling, we guide you in plain language,
                 step by step, with support from real licensed agents. Insurance should work for your
@@ -77,16 +76,16 @@ function Page() {
         </div>
       </section>
 
-      <section className="bg-mint py-20">
+      <section className="border-y border-border bg-surface py-20">
         <div className="container-page">
           <SectionHeading eyebrow="Our values" title="What sets Policy Bear apart" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
-              <article key={v.title} className="rounded-3xl bg-card p-7 shadow-soft">
-                <span className="grid size-12 place-items-center rounded-2xl bg-sun text-sun-foreground">
+              <article key={v.title} className="rounded-2xl border border-border bg-card p-7">
+                <span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
                   <v.icon className="size-6" aria-hidden />
                 </span>
-                <h3 className="mt-5 text-xl font-bold text-primary">{v.title}</h3>
+                <h3 className="mt-5 text-xl font-bold text-foreground">{v.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted-foreground">{v.text}</p>
               </article>
             ))}
@@ -96,7 +95,7 @@ function Page() {
 
       <HowItWorks />
 
-      <section className="bg-mint py-20">
+      <section className="border-y border-border bg-surface py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow="Our team"
@@ -105,11 +104,11 @@ function Page() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {team.map((t) => (
-              <article key={t.title} className="rounded-3xl bg-card p-7 shadow-soft">
+              <article key={t.title} className="rounded-2xl border border-border bg-card p-7">
                 <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
                   {t.badge}
                 </span>
-                <h3 className="mt-4 text-xl font-bold text-primary">{t.title}</h3>
+                <h3 className="mt-4 text-xl font-bold text-foreground">{t.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted-foreground">{t.text}</p>
               </article>
             ))}
@@ -117,13 +116,13 @@ function Page() {
         </div>
       </section>
 
+      <Testimonials />
+
       <QuoteSection
         title="Ready to skip the hassle?"
         intro="Talk to a licensed agent about health, life or auto coverage. It's free, and there's no obligation."
         sourcePage="About"
       />
-
-      <Testimonials />
     </>
   );
 }
