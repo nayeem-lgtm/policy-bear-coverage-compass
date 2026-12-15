@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useLocation } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, CarFront, Check, CheckCircle2, HandHeart, HeartPulse, Loader2, MapPin } from "lucide-react";
+import { ArrowLeft, CarFront, Check, CheckCircle2, HandHeart, HeartPulse, Loader2, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { quoteRequestSchema } from "@/lib/quote-schema";
 import { submitQuoteRequest } from "@/lib/quotes.functions";
@@ -14,7 +14,7 @@ const choices = [
   { value: "auto", label: "Auto", hint: "Car coverage", icon: CarFront },
 ] as const;
 
-const steps = ["Your needs", "Your details", "Talk to an agent"] as const;
+const steps = ["Your needs", "Your details", "Complete"] as const;
 const progress = ["w-1/6", "w-1/2", "w-full"] as const;
 
 type Errors = Partial<Record<"zipCode" | "fullName" | "phone" | "email" | "consent", string>>;
@@ -362,21 +362,35 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
         ) : null}
 
         {step === 2 ? (
-          <div key="done" role="status" className="animate-in fade-in zoom-in-95 py-6 text-center duration-300">
-            <CheckCircle2 className="mx-auto size-16 text-leaf" aria-hidden />
-            <h2 className="mt-4 text-2xl font-extrabold text-foreground sm:text-[1.75rem]">
-              You're all set, {fullName.trim().split(" ")[0]}!
+          <div key="done" role="status" className="animate-in fade-in slide-in-from-bottom-2 pt-6 duration-300 sm:pt-8">
+            <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+              <CheckCircle2 className="size-5 shrink-0" aria-hidden />
+              Request received
+            </div>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-[1.75rem]">
+              Thank you, {fullName.trim().split(" ")[0]}.
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-              A licensed Policy Bear agent will reach out about your {chosen?.label.toLowerCase()} insurance
-              options. Prefer to talk now?
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Your request is with us. A licensed agent will contact you to help you explore your options.
             </p>
-            <a
-              href={site.phoneHref}
-              className="mt-5 inline-flex items-center justify-center rounded-xl border-2 border-primary/25 px-6 py-3 text-lg font-extrabold text-primary hover:bg-accent"
-            >
-              Call {site.phoneDisplay}
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-border py-3 text-sm">
+              <span className="font-semibold text-foreground">{chosen?.label} insurance</span>
+              <span className="text-muted-foreground">ZIP {zip}</span>
+            </div>
+            <div className="mt-5 rounded-2xl bg-accent p-5 sm:p-6">
+              <h3 className="text-lg font-bold text-foreground">Rather speak with us now?</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                Call Policy Bear for personal help with your coverage.
+              </p>
+              <a
+                href={site.phoneHref}
+                className="btn-sun mt-4 inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl px-3 py-3 text-base font-extrabold transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:text-lg"
+              >
+                <Phone className="size-5 shrink-0" aria-hidden />
+                Call {site.phoneDisplay}
+              </a>
+              <p className="mt-3 text-center text-xs text-muted-foreground">{site.hours}</p>
+            </div>
           </div>
         ) : null}
       </form>
