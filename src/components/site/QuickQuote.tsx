@@ -1,20 +1,17 @@
 import { useMutation } from "@tanstack/react-query";
 import { useLocation } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft, Check, CheckCircle2, Loader2, MapPin } from "lucide-react";
+import { ArrowLeft, CarFront, Check, CheckCircle2, HandHeart, HeartPulse, Loader2, MapPin } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import autoBear from "@/assets/bear-auto.webp.asset.json";
-import healthBear from "@/assets/bear-health.webp.asset.json";
-import lifeBear from "@/assets/bear-life.webp.asset.json";
 import { quoteRequestSchema } from "@/lib/quote-schema";
 import { submitQuoteRequest } from "@/lib/quotes.functions";
 import { site, type InsuranceType } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const choices = [
-  { value: "health", label: "Health", hint: "ACA plans", image: healthBear.url },
-  { value: "life", label: "Life", hint: "Family protection", image: lifeBear.url },
-  { value: "auto", label: "Auto", hint: "Car coverage", image: autoBear.url },
+  { value: "health", label: "Health", hint: "ACA plans", icon: HeartPulse },
+  { value: "life", label: "Life", hint: "Family protection", icon: HandHeart },
+  { value: "auto", label: "Auto", hint: "Car coverage", icon: CarFront },
 ] as const;
 
 const steps = ["Your needs", "Your details", "Talk to an agent"] as const;
@@ -146,14 +143,15 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
               <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
                 {choices.map((c) => {
                   const active = type === c.value;
+                  const Icon = c.icon;
                   return (
                     <label
                       key={c.value}
                       className={cn(
-                        "group relative cursor-pointer rounded-2xl p-1 transition-all duration-200 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:p-1.5",
+                        "group relative flex cursor-pointer flex-col items-center rounded-2xl border-2 px-2 py-4 text-center transition-all duration-200 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:py-6",
                         active
-                          ? "-translate-y-1.5 bg-linear-to-b from-primary to-primary/70 shadow-lift"
-                          : "bg-border hover:-translate-y-1 hover:bg-primary/40",
+                          ? "-translate-y-1 border-primary bg-linear-to-b from-primary to-primary/85 text-primary-foreground shadow-lift"
+                          : "border-border bg-card text-foreground hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft",
                       )}
                     >
                       <input
@@ -164,37 +162,29 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
                         onChange={() => setType(c.value)}
                         className="sr-only"
                       />
-                      <span className="block overflow-hidden rounded-[0.8rem] bg-card">
-                        <span className="relative block aspect-square overflow-hidden">
-                          <img
-                            src={c.image}
-                            alt=""
-                            width={900}
-                            height={900}
-                            className={cn(
-                              "size-full object-cover transition-transform duration-300 group-hover:scale-110",
-                              active && "scale-110",
-                            )}
-                          />
-                          {active ? (
-                            <span className="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-sun text-sun-foreground shadow-soft sm:size-7">
-                              <Check className="size-4" strokeWidth={3} aria-hidden />
-                            </span>
-                          ) : null}
+                      {active ? (
+                        <span className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-sun text-sun-foreground shadow-soft ring-2 ring-card sm:size-7">
+                          <Check className="size-4" strokeWidth={3} aria-hidden />
                         </span>
-                        <span className="block px-1 py-2 text-center sm:py-2.5">
-                          <span
-                            className={cn(
-                              "block text-base font-extrabold sm:text-lg",
-                              active ? "text-primary" : "text-foreground",
-                            )}
-                          >
-                            {c.label}
-                          </span>
-                          <span className="block text-[11px] font-medium text-muted-foreground sm:text-xs">
-                            {c.hint}
-                          </span>
-                        </span>
+                      ) : null}
+                      <span
+                        className={cn(
+                          "grid size-14 place-items-center rounded-2xl transition-colors sm:size-18",
+                          active
+                            ? "bg-primary-foreground/15 text-primary-foreground"
+                            : "bg-accent text-primary group-hover:bg-primary/10",
+                        )}
+                      >
+                        <Icon className="size-7 sm:size-9" strokeWidth={1.75} aria-hidden />
+                      </span>
+                      <span className="mt-3 block text-base font-extrabold sm:text-lg">{c.label}</span>
+                      <span
+                        className={cn(
+                          "block text-[11px] font-medium sm:text-xs",
+                          active ? "text-primary-foreground/80" : "text-muted-foreground",
+                        )}
+                      >
+                        {c.hint}
                       </span>
                     </label>
                   );
