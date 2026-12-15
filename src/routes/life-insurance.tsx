@@ -5,7 +5,7 @@ import { ProductPage, type ProductContent } from "@/components/site/ProductPage"
 
 const title = "Life Insurance | Policy Bear";
 const description =
-  "Final expense life insurance for ages 50 to 85. Compare Policy Bear's two plans — InstaBrain Final Expense and InstaBrain Guaranteed Issue — with free help from a licensed agent.";
+  "Final expense life insurance for ages 50 to 85. Compare Policy Bear's two plans — Final Expense and Guaranteed Issue — with free help from a licensed agent.";
 
 export const Route = createFileRoute("/life-insurance")({
   head: () => ({
@@ -38,7 +38,7 @@ const content: ProductContent = {
   },
   plans: [
     {
-      name: "InstaBrain Final Expense",
+      name: "Final Expense",
       tag: "Full coverage from day one",
       badge: "New",
       featured: true,
@@ -54,7 +54,7 @@ const content: ProductContent = {
       ],
     },
     {
-      name: "InstaBrain Guaranteed Issue",
+      name: "Guaranteed Issue",
       tag: "Approval guaranteed",
       summary: "Coverage you can't be turned down for — no health questions asked.",
       amount: "$5,000 – $25,000",
@@ -96,7 +96,7 @@ const content: ProductContent = {
   faqTitle: "Life insurance questions",
   faqWord: "life insurance",
   faqs: [
-    { q: "Which life insurance plans does Policy Bear offer?", a: "Two: InstaBrain Final Expense, with $5,000 to $50,000 of coverage, and InstaBrain Guaranteed Issue, with $5,000 to $25,000 of coverage. Both are for ages 50 to 85." },
+    { q: "Which life insurance plans does Policy Bear offer?", a: "Two: Final Expense, with $5,000 to $50,000 of coverage, and Guaranteed Issue, with $5,000 to $25,000 of coverage. Both are for ages 50 to 85." },
     { q: "Do I need a medical exam?", a: "No medical exam is required for Final Expense. Guaranteed Issue goes a step further: approval is guaranteed and there are no health questions." },
     { q: "What does a graded death benefit mean?", a: "With Guaranteed Issue, the benefit is graded during the first three years of the policy and the full benefit is paid from year four onward. Your agent will explain exactly what is paid in those early years before you apply." },
     { q: "What if I don't qualify for Final Expense?", a: "When applicable, your application can switch to Guaranteed Issue automatically, so you can still get covered." },
