@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site structure
+- Shared page chrome (Header, Footer) wraps `<Outlet />` in `src/routes/__root.tsx`; shared sections live in `src/components/site/`. Why: every page keeps one look.
+- The three insurance pages render `ProductPage` from a `ProductContent` object in their route file. Why: adding or editing a product is a content change, not a layout change.
+- Business contact details and insurance types come from `src/lib/site.ts`. Why: one place to update them.
+- Quote requests: `QuoteForm` -> `submitQuoteRequest` (`src/lib/quotes.functions.ts`) -> `quote_requests` table via the admin client, then `notifyOwner`. The table has no public access. Why: leads must be stored before any email is attempted.
+- Mascot images are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.

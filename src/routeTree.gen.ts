@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AutoInsuranceRouteImport } from './routes/auto-insurance'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as HealthInsuranceRouteImport } from './routes/health-insurance'
+import { Route as LifeInsuranceRouteImport } from './routes/life-insurance'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutoInsuranceRoute = AutoInsuranceRouteImport.update({
+  id: '/auto-insurance',
+  path: '/auto-insurance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthInsuranceRoute = HealthInsuranceRouteImport.update({
+  id: '/health-insurance',
+  path: '/health-insurance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LifeInsuranceRoute = LifeInsuranceRouteImport.update({
+  id: '/life-insurance',
+  path: '/life-insurance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auto-insurance': typeof AutoInsuranceRoute
+  '/contact': typeof ContactRoute
+  '/health-insurance': typeof HealthInsuranceRoute
+  '/life-insurance': typeof LifeInsuranceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auto-insurance': typeof AutoInsuranceRoute
+  '/contact': typeof ContactRoute
+  '/health-insurance': typeof HealthInsuranceRoute
+  '/life-insurance': typeof LifeInsuranceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auto-insurance': typeof AutoInsuranceRoute
+  '/contact': typeof ContactRoute
+  '/health-insurance': typeof HealthInsuranceRoute
+  '/life-insurance': typeof LifeInsuranceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/auto-insurance'
+    | '/contact'
+    | '/health-insurance'
+    | '/life-insurance'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/auto-insurance'
+    | '/contact'
+    | '/health-insurance'
+    | '/life-insurance'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/auto-insurance'
+    | '/contact'
+    | '/health-insurance'
+    | '/life-insurance'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AutoInsuranceRoute: typeof AutoInsuranceRoute
+  ContactRoute: typeof ContactRoute
+  HealthInsuranceRoute: typeof HealthInsuranceRoute
+  LifeInsuranceRoute: typeof LifeInsuranceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auto-insurance': {
+      id: '/auto-insurance'
+      path: '/auto-insurance'
+      fullPath: '/auto-insurance'
+      preLoaderRoute: typeof AutoInsuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health-insurance': {
+      id: '/health-insurance'
+      path: '/health-insurance'
+      fullPath: '/health-insurance'
+      preLoaderRoute: typeof HealthInsuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/life-insurance': {
+      id: '/life-insurance'
+      path: '/life-insurance'
+      fullPath: '/life-insurance'
+      preLoaderRoute: typeof LifeInsuranceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AutoInsuranceRoute: AutoInsuranceRoute,
+  ContactRoute: ContactRoute,
+  HealthInsuranceRoute: HealthInsuranceRoute,
+  LifeInsuranceRoute: LifeInsuranceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,129 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { HandHeart, Lightbulb, MessageCircleHeart, ShieldCheck } from "lucide-react";
+import bear from "@/assets/bear-hero.webp.asset.json";
+import { HowItWorks, PageHero, QuoteSection, SectionHeading, Testimonials } from "@/components/site/sections";
+
+const title = "About Policy Bear | Your Insurance Advocate";
+const description =
+  "Policy Bear is a licensed insurance agency that puts people before sales. Learn about our mission, our values and the team behind your coverage.";
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Page,
+});
+
+const values = [
+  { icon: HandHeart, title: "Compassion over conversion", text: "We take the time to understand your unique needs. Our advice is always personal, never just a sales pitch." },
+  { icon: Lightbulb, title: "Empowerment over pressure", text: "We give you clear information so you can choose the best coverage for your situation with confidence." },
+  { icon: MessageCircleHeart, title: "Clarity over confusion", text: "No jargon. No tricks. We make insurance simple, so you know exactly what you're getting." },
+  { icon: ShieldCheck, title: "Service over sales", text: "We focus on your long-term wellbeing, not just a policy. Lasting relationships matter most." },
+] as const;
+
+const team = [
+  { title: "Licensed insurance agents", badge: "Licensed & certified", text: "Certified professionals who help you understand your options and enroll in the right coverage for your needs and budget." },
+  { title: "Customer support specialists", badge: "Here when you need us", text: "Your go-to for questions, status updates and assistance — before and after you're covered." },
+  { title: "Enrollment coordinators", badge: "Fast processing", text: "Behind-the-scenes experts who manage paperwork, deadlines and application accuracy so your coverage starts on time." },
+] as const;
+
+function Page() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About Policy Bear"
+        title="We don't just sell policies, we solve your problems"
+        intro="Affordable, expert-backed health, life and auto insurance that works for you — from licensed agents who treat you like family."
+        points={["Licensed in all 50 states", "100% free help", "Personalized plans"]}
+        image={bear.url}
+        imageAlt="Policy Bear mascot, a friendly bear in a teal suit holding a clipboard"
+      />
+
+      <section className="py-20">
+        <div className="container-page grid gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading eyebrow="Our mission" title="Helping you live healthier, happier, more secure lives" align="left" />
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              We're here to make coverage easy and affordable for everyone — especially the families
+              and communities who need it most. Our experts guide you to the right plan for your
+              needs and budget, every step of the way.
+            </p>
+          </div>
+          <div className="grid gap-5">
+            <article className="rounded-3xl border border-border bg-card p-7 shadow-xs">
+              <h3 className="text-xl font-bold text-primary">The problem</h3>
+              <p className="mt-2.5 leading-relaxed text-muted-foreground">
+                It's rarely the insurance itself — it's the process. People don't give up on coverage
+                because they don't need it. They give up because the system makes it hard to
+                understand.
+              </p>
+            </article>
+            <article className="rounded-3xl bg-leaf/15 p-7">
+              <h3 className="text-xl font-bold text-primary">Our solution</h3>
+              <p className="mt-2.5 leading-relaxed text-foreground/80">
+                We simplify it. From comparing options to enrolling, we guide you in plain language,
+                step by step, with support from real licensed agents. Insurance should work for your
+                life — not the other way around.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-mint py-20">
+        <div className="container-page">
+          <SectionHeading eyebrow="Our values" title="What sets Policy Bear apart" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v) => (
+              <article key={v.title} className="rounded-3xl bg-card p-7 shadow-soft">
+                <span className="grid size-12 place-items-center rounded-2xl bg-sun text-sun-foreground">
+                  <v.icon className="size-6" aria-hidden />
+                </span>
+                <h3 className="mt-5 text-xl font-bold text-primary">{v.title}</h3>
+                <p className="mt-2.5 leading-relaxed text-muted-foreground">{v.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HowItWorks />
+
+      <section className="bg-mint py-20">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Our team"
+            title="Real experts & real support"
+            intro="Professional agents standing on a solid business foundation."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {team.map((t) => (
+              <article key={t.title} className="rounded-3xl bg-card p-7 shadow-soft">
+                <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                  {t.badge}
+                </span>
+                <h3 className="mt-4 text-xl font-bold text-primary">{t.title}</h3>
+                <p className="mt-2.5 leading-relaxed text-muted-foreground">{t.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <QuoteSection
+        title="Ready to skip the hassle?"
+        intro="Talk to a licensed agent about health, life or auto coverage. It's free, and there's no obligation."
+        sourcePage="About"
+      />
+
+      <Testimonials />
+    </>
+  );
+}
