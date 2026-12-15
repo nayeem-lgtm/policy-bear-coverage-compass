@@ -7,6 +7,7 @@ import { quoteRequestSchema } from "@/lib/quote-schema";
 import { submitQuoteRequest } from "@/lib/quotes.functions";
 import { site, type InsuranceType } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { ConsentCopy } from "./ConsentCopy";
 
 const choices = [
   { value: "health", label: "Health", hint: "ACA plans", icon: HeartPulse },
@@ -325,15 +326,13 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
               <span
                 aria-hidden
                 className={cn(
-                  "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors",
+                  "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50",
                   consent ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background",
                 )}
               >
                 {consent ? <Check className="size-4" strokeWidth={3} /> : null}
               </span>
-              <span className="text-sm font-medium leading-snug text-foreground">
-                Yes, I'd like a licensed Policy Bear agent to contact me about my quote.
-              </span>
+              <ConsentCopy />
             </label>
             {errors.consent ? (
               <p role="alert" className="mt-1.5 text-sm text-destructive">

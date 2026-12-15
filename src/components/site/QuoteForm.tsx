@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { quoteRequestSchema } from "@/lib/quote-schema";
 import { submitQuoteRequest } from "@/lib/quotes.functions";
 import { insuranceTypes, site, type InsuranceType } from "@/lib/site";
+import { ConsentCopy } from "./ConsentCopy";
 
 type FieldErrors = Partial<Record<"fullName" | "phone" | "email" | "zipCode" | "consent", string>>;
 
@@ -160,13 +161,11 @@ export function QuoteForm({
         />
         <span
           aria-hidden
-          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 border-border bg-background text-primary-foreground opacity-40 transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:opacity-100"
+          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 border-border bg-background text-primary-foreground opacity-40 transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:opacity-100 peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50"
         >
           <Check className="size-4" strokeWidth={3} />
         </span>
-        <span className="text-sm font-medium leading-snug text-foreground">
-          Yes, I'd like a licensed Policy Bear agent to contact me about my quote.
-        </span>
+        <ConsentCopy />
       </label>
       {errors.consent ? (
         <p role="alert" className="mt-1.5 text-sm text-destructive">

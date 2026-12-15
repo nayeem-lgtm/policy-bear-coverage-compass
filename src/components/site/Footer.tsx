@@ -77,6 +77,8 @@ export function Footer() {
           <Link to="/auto-insurance" className={linkClass}>Auto insurance</Link>
           <Link to="/about" className={linkClass}>About us</Link>
           <Link to="/contact" className={linkClass}>Contact us</Link>
+          <Link to="/terms-and-conditions" className={linkClass}>Terms &amp; Conditions</Link>
+          <Link to="/privacy-policy" className={linkClass}>Privacy Policy</Link>
         </nav>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-1">
           <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-2 hover:text-primary">
