@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Car, Check, HeartPulse, Umbrella, X } from "lucide-react";
+import { ArrowRight, CarFront, Check, HandHeart, HeartPulse, X } from "lucide-react";
 import autoBear from "@/assets/bear-auto.webp.asset.json";
 import healthBear from "@/assets/bear-health.webp.asset.json";
 import heroBear from "@/assets/bear-hero.webp.asset.json";
@@ -46,7 +46,7 @@ const products = [
   },
   {
     to: "/life-insurance",
-    icon: Umbrella,
+    icon: HandHeart,
     name: "Life Insurance",
     text: "Protect the people who depend on you with coverage sized to your family, your budget and your stage of life.",
     points: ["Term & whole life", "Final expense coverage", "Help choosing the right amount"],
@@ -55,7 +55,7 @@ const products = [
   },
   {
     to: "/auto-insurance",
-    icon: Car,
+    icon: CarFront,
     name: "Auto Insurance",
     text: "The right protection for your car and everyone in it — compared across carriers so you don't overpay.",
     points: ["Liability to full coverage", "Discount check on every quote", "Help when you need to claim"],
