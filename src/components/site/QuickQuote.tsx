@@ -1,112 +1,345 @@
-import { useNavigate } from "@tanstack/react-router";
-import { Car, HeartPulse, MapPin, Umbrella } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { useLocation } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { ArrowLeft, Check, CheckCircle2, Loader2, MapPin } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import type { InsuranceType } from "@/lib/site";
+import autoBear from "@/assets/bear-auto.webp.asset.json";
+import healthBear from "@/assets/bear-health.webp.asset.json";
+import lifeBear from "@/assets/bear-life.webp.asset.json";
+import { quoteRequestSchema } from "@/lib/quote-schema";
+import { submitQuoteRequest } from "@/lib/quotes.functions";
+import { site, type InsuranceType } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const choices = [
-  { value: "health", label: "Health", icon: HeartPulse },
-  { value: "life", label: "Life", icon: Umbrella },
-  { value: "auto", label: "Auto", icon: Car },
+  { value: "health", label: "Health", hint: "ACA plans", image: healthBear.url },
+  { value: "life", label: "Life", hint: "Family protection", image: lifeBear.url },
+  { value: "auto", label: "Auto", hint: "Car coverage", image: autoBear.url },
 ] as const;
 
 const steps = ["Your needs", "Your details", "Talk to an agent"] as const;
+const progress = ["w-1/6", "w-1/2", "w-full"] as const;
 
-/** First step of a quote: pick a coverage type and ZIP, then continue to the full form. */
+type Errors = Partial<Record<"zipCode" | "fullName" | "phone" | "email", string>>;
+
+const inputClass =
+  "h-13 w-full rounded-xl border-2 border-border bg-background px-4 text-base transition-colors focus-visible:border-primary focus-visible:outline-hidden";
+
+/** The whole quote request, completed inside one card: needs, details, confirmation. */
 export function QuickQuote({ defaultType = "health" }: { defaultType?: InsuranceType }) {
-  const navigate = useNavigate();
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const submit = useServerFn(submitQuoteRequest);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
   const [type, setType] = useState<InsuranceType>(defaultType);
   const [zip, setZip] = useState("");
-  const [error, setError] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
+  const [failed, setFailed] = useState(false);
+  const mutation = useMutation({
+    mutationFn: submit,
+    onSuccess: (res) => {
+      if (res.ok) setStep(2);
+      else setFailed(true);
+    },
+    onError: () => setFailed(true),
+  });
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!/^\d{5}$/.test(zip)) {
-      setError("Please enter a 5-digit ZIP code");
+    if (step === 0) {
+      if (!/^\d{5}$/.test(zip)) {
+        setErrors({ zipCode: "Please enter a 5-digit ZIP code" });
+        return;
+      }
+      setErrors({});
+      setStep(1);
       return;
     }
-    void navigate({ to: "/contact", search: { type, zip }, hash: "quote" });
+    if (step !== 1 || mutation.isPending) return;
+    const parsed = quoteRequestSchema.safeParse({
+      fullName,
+      phone,
+      email,
+      zipCode: zip,
+      insuranceType: type,
+      message: "",
+      sourcePage: `Quote starter (${pathname})`,
+      trap: "",
+    });
+    if (!parsed.success) {
+      const next: Errors = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0];
+        if (key === "fullName" || key === "phone" || key === "email" || key === "zipCode") {
+          next[key] ??= issue.message;
+        }
+      }
+      setErrors(next);
+      return;
+    }
+    setErrors({});
+    setFailed(false);
+    mutation.mutate({ data: parsed.data });
   }
 
+  const chosen = choices.find((c) => c.value === type);
+
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      aria-label="Start a free quote"
-      className="mx-auto w-full max-w-[40rem] rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-lift sm:p-8"
-    >
-      <ol className="flex flex-wrap justify-center gap-2 text-[11px] font-semibold sm:text-xs">
-        {steps.map((s, i) => (
-          <li
-            key={s}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1",
-              i === 0 ? "bg-primary text-primary-foreground shadow-soft" : "bg-accent text-muted-foreground",
-            )}
-          >
-            <span className={cn("grid size-4 place-items-center rounded-full text-[10px]", i === 0 ? "bg-primary-foreground/25" : "bg-card")}>
-              {i + 1}
-            </span>
-            {s}
-          </li>
-        ))}
-      </ol>
-      <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-accent" aria-hidden>
-        <div className="h-full w-1/6 rounded-full bg-primary" />
-      </div>
-      <h2 className="mt-5 text-center text-xl font-bold text-foreground sm:text-2xl">What do you need covered?</h2>
-      <p className="mt-1.5 text-center text-sm text-muted-foreground">
-        Plans, prices and eligibility depend on where you live.
-      </p>
-      <fieldset className="mt-5">
-        <legend className="sr-only">Type of insurance</legend>
-        <div className="grid grid-cols-3 gap-2.5">
-          {choices.map((c) => (
-            <label
-              key={c.value}
+    <div className="relative mx-auto w-full max-w-[42rem]">
+      <div
+        className="absolute -inset-1 rounded-[1.75rem] bg-linear-to-br from-sun via-primary to-sun opacity-80 blur-md"
+        aria-hidden
+      />
+      <form
+        onSubmit={onSubmit}
+        noValidate
+        aria-label="Free quote"
+        className="relative rounded-3xl bg-card p-5 text-card-foreground shadow-lift sm:p-8"
+      >
+        <ol className="flex flex-wrap justify-center gap-2 text-[11px] font-semibold sm:text-xs">
+          {steps.map((s, i) => (
+            <li
+              key={s}
+              aria-current={i === step ? "step" : undefined}
               className={cn(
-                "flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border-2 px-2 py-3 text-sm font-semibold transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/40",
-                type === c.value ? "border-primary bg-accent text-primary" : "border-border text-foreground hover:border-primary/40",
+                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors",
+                i === step
+                  ? "bg-primary text-primary-foreground shadow-soft"
+                  : i < step
+                    ? "bg-accent text-primary"
+                    : "bg-accent text-muted-foreground",
               )}
             >
-              <input
-                type="radio"
-                name="quick-type"
-                value={c.value}
-                checked={type === c.value}
-                onChange={() => setType(c.value)}
-                className="sr-only"
-              />
-              <c.icon className="size-6" aria-hidden />
-              {c.label}
-            </label>
+              <span
+                className={cn(
+                  "grid size-4 place-items-center rounded-full text-[10px]",
+                  i === step ? "bg-primary-foreground/25" : "bg-card",
+                )}
+              >
+                {i < step ? <Check className="size-3" aria-hidden /> : i + 1}
+              </span>
+              {s}
+            </li>
           ))}
+        </ol>
+        <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-accent" aria-hidden>
+          <div
+            className={cn(
+              "h-full rounded-full bg-linear-to-r from-primary to-sun transition-[width] duration-500",
+              progress[step],
+            )}
+          />
         </div>
-      </fieldset>
-      <label htmlFor="quick-zip" className="mt-5 block text-sm font-semibold text-foreground">
-        ZIP code
-      </label>
-      <div className="relative mt-1.5">
-        <MapPin className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
-        <input
-          id="quick-zip"
-          inputMode="numeric"
-          autoComplete="postal-code"
-          maxLength={5}
-          placeholder="Enter your ZIP code"
-          value={zip}
-          onChange={(e) => {
-            setZip(e.target.value.replace(/\D/g, ""));
-            setError("");
-          }}
-          aria-invalid={!!error}
-          className="h-14 w-full rounded-xl border-2 border-border bg-background pl-12 pr-4 text-lg focus-visible:border-primary focus-visible:outline-hidden"
-        />
-      </div>
-      {error ? <p role="alert" className="mt-1.5 text-sm text-destructive">{error}</p> : null}
-      <button type="submit" className="btn-sun mt-3 h-14 w-full rounded-xl text-lg font-bold transition-transform hover:-translate-y-0.5">
-        Get my free quote
-      </button>
-    </form>
+
+        {step === 0 ? (
+          <div key="needs" className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <h2 className="mt-6 text-center text-2xl font-extrabold text-foreground sm:text-[1.75rem]">
+              What do you need covered?
+            </h2>
+            <p className="mt-1.5 text-center text-sm text-muted-foreground">
+              Pick one to start — your agent can add the others later.
+            </p>
+            <fieldset className="mt-5">
+              <legend className="sr-only">Type of insurance</legend>
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+                {choices.map((c) => {
+                  const active = type === c.value;
+                  return (
+                    <label
+                      key={c.value}
+                      className={cn(
+                        "group relative cursor-pointer rounded-2xl p-1 transition-all duration-200 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:p-1.5",
+                        active
+                          ? "-translate-y-1.5 bg-linear-to-b from-primary to-primary/70 shadow-lift"
+                          : "bg-border hover:-translate-y-1 hover:bg-primary/40",
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name="quick-type"
+                        value={c.value}
+                        checked={active}
+                        onChange={() => setType(c.value)}
+                        className="sr-only"
+                      />
+                      <span className="block overflow-hidden rounded-[0.8rem] bg-card">
+                        <span className="relative block aspect-square overflow-hidden">
+                          <img
+                            src={c.image}
+                            alt=""
+                            width={900}
+                            height={900}
+                            className={cn(
+                              "size-full object-cover transition-transform duration-300 group-hover:scale-110",
+                              active && "scale-110",
+                            )}
+                          />
+                          {active ? (
+                            <span className="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-sun text-sun-foreground shadow-soft sm:size-7">
+                              <Check className="size-4" strokeWidth={3} aria-hidden />
+                            </span>
+                          ) : null}
+                        </span>
+                        <span className="block px-1 py-2 text-center sm:py-2.5">
+                          <span
+                            className={cn(
+                              "block text-base font-extrabold sm:text-lg",
+                              active ? "text-primary" : "text-foreground",
+                            )}
+                          >
+                            {c.label}
+                          </span>
+                          <span className="block text-[11px] font-medium text-muted-foreground sm:text-xs">
+                            {c.hint}
+                          </span>
+                        </span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <label htmlFor="quick-zip" className="mt-5 block text-sm font-semibold text-foreground">
+              ZIP code
+            </label>
+            <div className="relative mt-1.5">
+              <MapPin
+                className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-primary"
+                aria-hidden
+              />
+              <input
+                id="quick-zip"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={5}
+                placeholder="Enter your ZIP code"
+                value={zip}
+                onChange={(e) => {
+                  setZip(e.target.value.replace(/\D/g, ""));
+                  setErrors({});
+                }}
+                aria-invalid={!!errors.zipCode}
+                className={cn(inputClass, "h-14 pl-12 text-lg")}
+              />
+            </div>
+            {errors.zipCode ? (
+              <p role="alert" className="mt-1.5 text-sm text-destructive">
+                {errors.zipCode}
+              </p>
+            ) : null}
+            <button
+              type="submit"
+              className="btn-sun mt-3 h-14 w-full rounded-xl text-lg font-bold transition-transform hover:-translate-y-0.5"
+            >
+              Continue
+            </button>
+          </div>
+        ) : null}
+
+        {step === 1 ? (
+          <div key="details" className="animate-in fade-in slide-in-from-right-4 duration-300">
+            <h2 className="mt-6 text-center text-2xl font-extrabold text-foreground sm:text-[1.75rem]">
+              Where should we send your quote?
+            </h2>
+            <p className="mt-1.5 text-center text-sm text-muted-foreground">
+              {chosen?.label} insurance · ZIP {zip}
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label htmlFor="quick-name" className="text-sm font-semibold text-foreground">
+                  Full name
+                </label>
+                <input
+                  id="quick-name"
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  aria-invalid={!!errors.fullName}
+                  className={cn(inputClass, "mt-1.5")}
+                />
+                {errors.fullName ? <p className="mt-1 text-sm text-destructive">{errors.fullName}</p> : null}
+              </div>
+              <div>
+                <label htmlFor="quick-phone" className="text-sm font-semibold text-foreground">
+                  Phone
+                </label>
+                <input
+                  id="quick-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  aria-invalid={!!errors.phone}
+                  className={cn(inputClass, "mt-1.5")}
+                />
+                {errors.phone ? <p className="mt-1 text-sm text-destructive">{errors.phone}</p> : null}
+              </div>
+              <div>
+                <label htmlFor="quick-email" className="text-sm font-semibold text-foreground">
+                  Email
+                </label>
+                <input
+                  id="quick-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={!!errors.email}
+                  className={cn(inputClass, "mt-1.5")}
+                />
+                {errors.email ? <p className="mt-1 text-sm text-destructive">{errors.email}</p> : null}
+              </div>
+            </div>
+            {failed ? (
+              <p role="alert" className="mt-4 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                Sorry, we couldn't send your request. Please try again or call {site.phoneDisplay}.
+              </p>
+            ) : null}
+            <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+              <button
+                type="button"
+                onClick={() => setStep(0)}
+                className="inline-flex h-14 items-center gap-2 rounded-xl border-2 border-border px-4 font-bold text-foreground hover:bg-accent"
+              >
+                <ArrowLeft className="size-4" aria-hidden />
+                Back
+              </button>
+              <button
+                type="submit"
+                disabled={mutation.isPending}
+                className="btn-sun inline-flex h-14 items-center justify-center gap-2 rounded-xl text-lg font-bold transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+              >
+                {mutation.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
+                {mutation.isPending ? "Sending…" : "Get my free quote"}
+              </button>
+            </div>
+            <p className="mt-3 text-center text-xs text-muted-foreground">
+              By continuing you agree to be contacted by a licensed Policy Bear agent about your request.
+            </p>
+          </div>
+        ) : null}
+
+        {step === 2 ? (
+          <div key="done" role="status" className="animate-in fade-in zoom-in-95 py-6 text-center duration-300">
+            <CheckCircle2 className="mx-auto size-16 text-leaf" aria-hidden />
+            <h2 className="mt-4 text-2xl font-extrabold text-foreground sm:text-[1.75rem]">
+              You're all set, {fullName.trim().split(" ")[0]}!
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-muted-foreground">
+              A licensed Policy Bear agent will reach out about your {chosen?.label.toLowerCase()} insurance
+              options. Prefer to talk now?
+            </p>
+            <a
+              href={site.phoneHref}
+              className="mt-5 inline-flex items-center justify-center rounded-xl border-2 border-primary/25 px-6 py-3 text-lg font-extrabold text-primary hover:bg-accent"
+            >
+              Call {site.phoneDisplay}
+            </a>
+          </div>
+        ) : null}
+      </form>
+    </div>
   );
 }
