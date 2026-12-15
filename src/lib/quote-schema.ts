@@ -13,6 +13,8 @@ export const quoteRequestSchema = z.object({
     .trim()
     .regex(/^\d{5}$/, "Please enter a 5-digit ZIP code"),
   insuranceType: z.enum(["health", "life", "auto", "not_sure"]),
+  // Opt-in: an agent may only reach out after the visitor ticks the box.
+  consent: z.boolean().refine((v) => v === true, "Please check the box so an agent can contact you"),
   message: z.string().trim().max(1000),
   sourcePage: z.string().max(100),
   // Hidden field a person leaves empty; bots fill it.

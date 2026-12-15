@@ -17,7 +17,7 @@ const choices = [
 const steps = ["Your needs", "Your details", "Talk to an agent"] as const;
 const progress = ["w-1/6", "w-1/2", "w-full"] as const;
 
-type Errors = Partial<Record<"zipCode" | "fullName" | "phone" | "email", string>>;
+type Errors = Partial<Record<"zipCode" | "fullName" | "phone" | "email" | "consent", string>>;
 
 const inputClass =
   "h-13 w-full rounded-xl border-2 border-border bg-background px-4 text-base transition-colors focus-visible:border-primary focus-visible:outline-hidden";
@@ -32,6 +32,7 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [failed, setFailed] = useState(false);
   const mutation = useMutation({
@@ -63,13 +64,20 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
       insuranceType: type,
       message: "",
       sourcePage: `Quote starter (${pathname})`,
+      consent,
       trap: "",
     });
     if (!parsed.success) {
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0];
-        if (key === "fullName" || key === "phone" || key === "email" || key === "zipCode") {
+        if (
+          key === "fullName" ||
+          key === "phone" ||
+          key === "email" ||
+          key === "zipCode" ||
+          key === "consent"
+        ) {
           next[key] ??= issue.message;
         }
       }
@@ -287,6 +295,51 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
                 Sorry, we couldn't send your request. Please try again or call {site.phoneDisplay}.
               </p>
             ) : null}
+            <label
+              htmlFor="quick-consent"
+              className={cn(
+                "mt-5 flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3.5 transition-colors",
+                consent
+                  ? "border-primary/45 bg-accent"
+                  : errors.consent
+                    ? "border-destructive bg-destructive/5"
+                    : "border-border bg-card hover:border-primary/40",
+              )}
+            >
+              <input
+                id="quick-consent"
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  setErrors((prev) => {
+                    if (!prev.consent) return prev;
+                    const next = { ...prev };
+                    delete next.consent;
+                    return next;
+                  });
+                }}
+                aria-invalid={!!errors.consent}
+                className="peer sr-only"
+              />
+              <span
+                aria-hidden
+                className={cn(
+                  "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors",
+                  consent ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background",
+                )}
+              >
+                {consent ? <Check className="size-4" strokeWidth={3} /> : null}
+              </span>
+              <span className="text-sm font-medium leading-snug text-foreground">
+                Yes, I'd like a licensed Policy Bear agent to contact me about my quote.
+              </span>
+            </label>
+            {errors.consent ? (
+              <p role="alert" className="mt-1.5 text-sm text-destructive">
+                {errors.consent}
+              </p>
+            ) : null}
             <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3">
               <button
                 type="button"
@@ -305,9 +358,6 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
                 {mutation.isPending ? "Sending…" : "Get my free quote"}
               </button>
             </div>
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              By continuing you agree to be contacted by a licensed Policy Bear agent about your request.
-            </p>
           </div>
         ) : null}
 

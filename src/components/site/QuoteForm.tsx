@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { Check, CheckCircle2, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +9,7 @@ import { quoteRequestSchema } from "@/lib/quote-schema";
 import { submitQuoteRequest } from "@/lib/quotes.functions";
 import { insuranceTypes, site, type InsuranceType } from "@/lib/site";
 
-type FieldErrors = Partial<Record<"fullName" | "phone" | "email" | "zipCode", string>>;
+type FieldErrors = Partial<Record<"fullName" | "phone" | "email" | "zipCode" | "consent", string>>;
 
 export function QuoteForm({
   defaultType = "not_sure",
@@ -42,13 +42,20 @@ export function QuoteForm({
       insuranceType: read("insuranceType"),
       message: read("message"),
       sourcePage,
+      consent: fd.get("consent") === "on",
       trap: read("company"),
     });
     if (!parsed.success) {
       const next: FieldErrors = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0];
-        if (key === "fullName" || key === "phone" || key === "email" || key === "zipCode") {
+        if (
+          key === "fullName" ||
+          key === "phone" ||
+          key === "email" ||
+          key === "zipCode" ||
+          key === "consent"
+        ) {
           next[key] ??= issue.message;
         }
       }
@@ -132,6 +139,40 @@ export function QuoteForm({
           Sorry, we couldn't send your request. Please try again or call {site.phoneDisplay}.
         </p>
       ) : null}
+      <label
+        htmlFor="q-consent"
+        className="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border-2 border-border bg-card p-3.5 transition-colors has-[:checked]:border-primary/45 has-[:checked]:bg-accent hover:border-primary/40"
+      >
+        <input
+          id="q-consent"
+          name="consent"
+          type="checkbox"
+          aria-invalid={!!errors.consent}
+          onChange={() =>
+            setErrors((prev) => {
+              if (!prev.consent) return prev;
+              const next = { ...prev };
+              delete next.consent;
+              return next;
+            })
+          }
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden
+          className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 border-border bg-background text-primary-foreground opacity-40 transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:opacity-100"
+        >
+          <Check className="size-4" strokeWidth={3} />
+        </span>
+        <span className="text-sm font-medium leading-snug text-foreground">
+          Yes, I'd like a licensed Policy Bear agent to contact me about my quote.
+        </span>
+      </label>
+      {errors.consent ? (
+        <p role="alert" className="mt-1.5 text-sm text-destructive">
+          {errors.consent}
+        </p>
+      ) : null}
       <button
         type="submit"
         disabled={mutation.isPending}
@@ -140,9 +181,6 @@ export function QuoteForm({
         {mutation.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
         {mutation.isPending ? "Sending…" : "Request My Free Quote"}
       </button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        By sending this form you agree to be contacted by a licensed Policy Bear agent about your request.
-      </p>
     </form>
   );
 }
