@@ -39,3 +39,5 @@ use the editor.
 - Visual tokens and the `marker` / `btn-sun` utilities live in `src/styles.css`; headings and body share one font token. Why: the look follows the final-expense reference and must stay consistent.
 - A product page with `plans` in its `ProductContent` shows detailed plan cards instead of the generic options grid. Why: lines with a fixed product list (life) need coverage, ages and features per plan.
 - Legal routes use `LegalPage`, without the quote hero; both quote forms use `ConsentCopy` with new-tab legal links. Why: keep disclosures consistent and preserve unfinished quote details.
+- Scroll animation is opt-in via a `data-reveal` attribute (a number staggers a group), driven by `useScrollReveal` in `__root.tsx`; page-top entrance uses the `enter*` utilities in `src/styles.css`. Why: content stays visible without JS and for reduced-motion visitors.
+- Mascot images are transparent cut-outs (`bear-*-cutout`) rendered through `BearArt` or on a soft disc, never in a framed photo box. Why: the user rejected the boxed teal background.

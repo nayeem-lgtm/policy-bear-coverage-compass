@@ -80,8 +80,8 @@ function Page() {
         <div className="container-page">
           <SectionHeading eyebrow="Our values" title="What sets Policy Bear apart" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => (
-              <article key={v.title} className="rounded-2xl border border-border bg-card p-7">
+            {values.map((v, i) => (
+              <article key={v.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-7">
                 <span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
                   <v.icon className="size-6" aria-hidden />
                 </span>
@@ -103,8 +103,8 @@ function Page() {
             intro="Professional agents standing on a solid business foundation."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {team.map((t) => (
-              <article key={t.title} className="rounded-2xl border border-border bg-card p-7">
+            {team.map((t, i) => (
+              <article key={t.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-7">
                 <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
                   {t.badge}
                 </span>

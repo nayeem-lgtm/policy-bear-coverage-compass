@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Eye, Hospital, Smile, Stethoscope } from "lucide-react";
 import photo from "@/assets/photo-health.webp.asset.json";
-import bear from "@/assets/bear-health.webp.asset.json";
+import bear from "@/assets/bear-health-cutout.webp.asset.json";
 import { SectionHeading } from "@/components/site/sections";
 import { ProductPage, type ProductContent } from "@/components/site/ProductPage";
 
@@ -104,8 +104,8 @@ function Page() {
             intro="Find coverage for dental, vision and other costs not included in your ACA plan. We'll help you find the best match for your needs."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {supplemental.map((s) => (
-              <article key={s.title} className="rounded-2xl border border-border bg-card p-7">
+            {supplemental.map((s, i) => (
+              <article key={s.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-7">
                 <span className="grid size-12 place-items-center rounded-2xl bg-accent text-primary">
                   <s.icon className="size-6" aria-hidden />
                 </span>

@@ -208,3 +208,60 @@
   }
 }
 
+
+/* Motion: page-top entrance (enter, enter-2, enter-3), hero photo settle, and
+   scroll reveal driven by src/hooks/use-scroll-reveal.ts. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@utility enter {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility enter-2 {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@utility enter-3 {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+@utility hero-photo {
+  animation: settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-reveal-state="hidden"] {
+  opacity: 0;
+}
+
+[data-reveal-state="shown"] {
+  animation: rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .enter-2,
+  .enter-3,
+  .hero-photo,
+  [data-reveal-state] {
+    animation: none;
+    opacity: 1;
+  }
+}

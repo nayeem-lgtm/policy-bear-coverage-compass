@@ -58,9 +58,10 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
           <SectionHeading eyebrow={options.eyebrow} title={options.title} intro={options.intro} />
           {plans ? (
             <div className="mx-auto mt-12 grid max-w-5xl gap-7 md:grid-cols-2">
-              {plans.map((plan) => (
+              {plans.map((plan, i) => (
                 <article
                   key={plan.name}
+                  data-reveal={i}
                   className={
                     plan.featured
                       ? "relative flex flex-col rounded-3xl border-2 border-primary bg-card p-7 shadow-lift sm:p-9"
@@ -121,8 +122,8 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
             </div>
           ) : (
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {options.items.map((o) => (
-                <article key={o.name} className="flex flex-col rounded-2xl border border-border bg-card p-7">
+              {options.items.map((o, i) => (
+                <article key={o.name} data-reveal={i} className="flex flex-col rounded-2xl border border-border bg-card p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft">
                   <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
                     {o.tag}
                   </span>
@@ -139,8 +140,8 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
         <div className="container-page">
           <SectionHeading eyebrow={help.eyebrow ?? "Who we help"} title={help.title} intro={help.intro} />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {help.items.map((h) => (
-              <article key={h.title} className="rounded-2xl border border-border bg-card p-8">
+            {help.items.map((h, i) => (
+              <article key={h.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-8">
                 <h3 className="text-2xl font-bold text-foreground">{h.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{h.text}</p>
                 <ul className="mt-5 space-y-3">

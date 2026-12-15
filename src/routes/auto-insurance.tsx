@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import photo from "@/assets/photo-auto.webp.asset.json";
-import bear from "@/assets/bear-auto.webp.asset.json";
+import bear from "@/assets/bear-auto-cutout.webp.asset.json";
 import { ProductPage, type ProductContent } from "@/components/site/ProductPage";
 
 const title = "Auto Insurance | Policy Bear";

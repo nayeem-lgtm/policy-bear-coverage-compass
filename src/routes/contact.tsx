@@ -60,8 +60,8 @@ function Page() {
             </div>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {cards.map((c) => (
-              <article key={c.title} className="rounded-2xl border border-border bg-card p-7 text-center">
+            {cards.map((c, i) => (
+              <article key={c.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-7 text-center">
                 <span className="mx-auto grid size-14 place-items-center rounded-xl bg-primary text-primary-foreground">
                   <c.icon className="size-6" aria-hidden />
                 </span>

@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CarFront, Check, HandHeart, HeartPulse, X } from "lucide-react";
-import autoBear from "@/assets/bear-auto.webp.asset.json";
-import healthBear from "@/assets/bear-health.webp.asset.json";
-import heroBear from "@/assets/bear-hero.webp.asset.json";
+import autoBear from "@/assets/bear-auto-cutout.webp.asset.json";
+import healthBear from "@/assets/bear-health-cutout.webp.asset.json";
+import heroBear from "@/assets/bear-hero-cutout.webp.asset.json";
 import homePhoto from "@/assets/photo-home.webp.asset.json";
-import lifeBear from "@/assets/bear-life.webp.asset.json";
+import lifeBear from "@/assets/bear-life-cutout.webp.asset.json";
 import {
   FaqSection,
   HowItWorks,
@@ -43,6 +43,7 @@ const products = [
     points: ["Bronze to Platinum plans", "Subsidy & tax credit help", "Dental & vision add-ons"],
     image: healthBear.url,
     alt: "Policy Bear mascot wearing a stethoscope and holding a heart",
+    imageClass: "left-1/2 -translate-x-1/2",
   },
   {
     to: "/life-insurance",
@@ -52,6 +53,7 @@ const products = [
     points: ["Final Expense: $5,000 to $50,000", "Guaranteed Issue: approval guaranteed", "For ages 50–85"],
     image: lifeBear.url,
     alt: "Policy Bear mascot sheltering a family home under a yellow umbrella",
+    imageClass: "left-1/2 -translate-x-1/2",
   },
   {
     to: "/auto-insurance",
@@ -61,6 +63,7 @@ const products = [
     points: ["Liability to full coverage", "Discount check on every quote", "Help when you need to claim"],
     image: autoBear.url,
     alt: "Policy Bear mascot leaning on a blue car and holding car keys",
+    imageClass: "right-0",
   },
 ] as const;
 
@@ -141,20 +144,25 @@ function Index() {
             intro="Start with what you need today. Your agent can look after the rest whenever you're ready."
           />
           <div className="mt-12 grid gap-7 lg:grid-cols-3">
-            {products.map((p) => (
+            {products.map((p, i) => (
               <Link
                 key={p.to}
                 to={p.to}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-transform hover:-translate-y-1.5"
+                data-reveal={i}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-linear-to-b from-accent to-surface">
+                  <span
+                    className="absolute left-1/2 top-[18%] aspect-square w-[72%] -translate-x-1/2 rounded-full bg-linear-to-b from-highlight/70 to-sun transition-transform duration-500 group-hover:scale-105"
+                    aria-hidden
+                  />
                   <img
                     src={p.image}
                     alt={p.alt}
                     width={900}
                     height={900}
                     loading="lazy"
-                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className={`absolute bottom-0 h-[94%] w-auto max-w-none origin-bottom transition-transform duration-500 group-hover:scale-105 ${p.imageClass}`}
                   />
                   <span className="absolute left-5 top-5 grid size-12 place-items-center rounded-xl bg-card text-primary shadow-soft">
                     <p.icon className="size-6" aria-hidden />
@@ -184,12 +192,12 @@ function Index() {
 
       <section className="border-y border-border bg-surface py-16">
         <div className="container-page">
-          <h2 className="text-center text-3xl font-bold text-foreground sm:text-4xl">
+          <h2 data-reveal className="text-center text-3xl font-bold text-foreground sm:text-4xl">
             Here's why Policy Bear is your trusted advocate
           </h2>
           <dl className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-border bg-card p-6 text-center">
+            {stats.map((s, i) => (
+              <div key={s.label} data-reveal={i} className="rounded-2xl border border-border bg-card p-6 text-center">
                 <dd className="font-display text-4xl font-extrabold text-foreground sm:text-5xl">{s.value}</dd>
                 <dt className="mt-2 text-sm font-medium text-muted-foreground">{s.label}</dt>
               </div>
@@ -205,7 +213,7 @@ function Index() {
             title="Why Policy Bear stands out"
             intro="See how we put your needs first — not profits."
           />
-          <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-border">
+          <div data-reveal className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-border">
             <div className="hidden grid-cols-[1fr_1.3fr_1.3fr] bg-navy-deep text-sm font-bold uppercase tracking-wider text-primary-foreground md:grid">
               <div className="p-5">Features & services</div>
               <div className="bg-sun p-5 text-sun-foreground">Policy Bear</div>
