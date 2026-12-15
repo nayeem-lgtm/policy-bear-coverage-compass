@@ -5,7 +5,7 @@ import { ProductPage, type ProductContent } from "@/components/site/ProductPage"
 
 const title = "Life Insurance | Policy Bear";
 const description =
-  "Protect the people who depend on you. Policy Bear's licensed agents help you compare term, whole life and final expense coverage — free and without pressure.";
+  "Final expense life insurance for ages 50 to 85. Compare Policy Bear's two plans — InstaBrain Final Expense and InstaBrain Guaranteed Issue — with free help from a licensed agent.";
 
 export const Route = createFileRoute("/life-insurance")({
   head: () => ({
@@ -22,47 +22,73 @@ export const Route = createFileRoute("/life-insurance")({
 });
 
 const content: ProductContent = {
-  title: "Protect the people ",
-  accent: "who count on you.",
+  title: "Final expense coverage, ",
+  accent: "made simple.",
   intro:
-    "Life insurance doesn't have to be complicated or uncomfortable. We help you work out how much coverage your family would actually need and compare policies that fit your budget.",
-  points: ["Coverage sized to your family", "100% free guidance", "Licensed in all 50 states"],
+    "Two straightforward life insurance plans for ages 50 to 85, designed to take care of funeral and end-of-life costs so your family isn't left with the bill.",
+  points: ["For ages 50–85", "Coverage from $5,000", "Licensed in all 50 states"],
   photo: photo.url,
   image: bear.url,
   imageAlt: "Policy Bear mascot holding a yellow umbrella over a small family home",
   options: {
-    eyebrow: "Policy types",
-    title: "Life insurance options",
-    intro: "There's no single right policy — only the right one for your situation. Here are the main types we help with.",
-    items: [
-      { tag: "Most affordable", name: "Term Life", text: "Coverage for a set number of years. A simple, lower-cost way to protect your family while the mortgage and kids depend on your income." },
-      { tag: "Lifelong", name: "Whole Life", text: "Permanent coverage with level premiums and cash value that builds over time." },
-      { tag: "Flexible", name: "Universal Life", text: "Permanent coverage with premiums and benefits you can adjust as your life changes." },
-      { tag: "Peace of mind", name: "Final Expense", text: "A smaller policy designed to cover funeral and end-of-life costs so your loved ones aren't left with the bill." },
-    ],
+    eyebrow: "Our life insurance plans",
+    title: "Two plans. One simple choice.",
+    intro: "We keep life insurance focused: two plans for ages 50 to 85. Your agent will help you pick the one that fits.",
+    items: [],
   },
+  plans: [
+    {
+      name: "InstaBrain Final Expense",
+      tag: "Full coverage from day one",
+      badge: "New",
+      featured: true,
+      summary: "Our go-to plan: no medical exam, full coverage right away and a premium that never changes.",
+      amount: "$5,000 – $50,000",
+      ages: "50–85",
+      features: [
+        "No medical exam required",
+        "Immediate full coverage",
+        "Guaranteed premiums for life",
+        "Automatic switch to Guaranteed Issue when applicable",
+        "Pay by bank draft or card",
+      ],
+    },
+    {
+      name: "InstaBrain Guaranteed Issue",
+      tag: "Approval guaranteed",
+      summary: "Coverage you can't be turned down for — no health questions asked.",
+      amount: "$5,000 – $25,000",
+      ages: "50–85",
+      features: [
+        "Guaranteed approval, no health questions",
+        "Graded death benefit in years 1–3, full benefit from year 4",
+        "Builds cash value over time",
+      ],
+    },
+  ],
   help: {
-    title: "Coverage for every stage of life",
-    intro: "Whatever you're planning for, we'll help you choose with confidence.",
+    eyebrow: "Which plan fits",
+    title: "Not sure which one is right for you?",
+    intro: "Here's a quick way to tell them apart. Your agent will confirm the best fit on the call.",
     items: [
       {
-        title: "Families & homeowners",
-        text: "Make sure the people who rely on your income are looked after if something happens to you.",
+        title: "Choose Final Expense if…",
+        text: "You want the most coverage and protection that starts right away.",
         points: [
-          "Replace income your family depends on",
-          "Cover the mortgage and other debts",
-          "Plan ahead for childcare and education costs",
-          "Monthly payments that fit your budget",
+          "You're between 50 and 85",
+          "You'd like $5,000 to $50,000 of coverage",
+          "You want full coverage from day one",
+          "You want a premium that's guaranteed for life",
         ],
       },
       {
-        title: "Seniors & pre-retirees",
-        text: "Leave your loved ones with support, not expenses.",
+        title: "Choose Guaranteed Issue if…",
+        text: "You want to be sure of approval, whatever your health.",
         points: [
-          "Cover final expenses and medical bills",
-          "Options to compare at different ages and health levels",
-          "Leave something behind for the people you love",
-          "Clear answers about what each policy really pays",
+          "You're between 50 and 85",
+          "You'd like $5,000 to $25,000 of coverage",
+          "You'd rather not answer health questions",
+          "You're comfortable with the full benefit starting in year 4",
         ],
       },
     ],
@@ -70,15 +96,16 @@ const content: ProductContent = {
   faqTitle: "Life insurance questions",
   faqWord: "life insurance",
   faqs: [
-    { q: "How much life insurance do I need?", a: "It depends on your income, debts, the people who depend on you and what you'd want covered — like a mortgage or college costs. A Policy Bear agent can walk through the numbers with you for free." },
-    { q: "What's the difference between term and whole life?", a: "Term life covers you for a set period and usually costs less. Whole life is permanent coverage that also builds cash value, and typically costs more. Many people choose term for the years their family needs the most protection." },
-    { q: "Will I need a medical exam?", a: "It depends on the policy and the insurer. Some policies require an exam, others only ask health questions. Your agent will explain what each option involves before you apply." },
-    { q: "Can I get life insurance if I have a health condition?", a: "Often, yes. Options and pricing vary between insurers, which is why comparing matters. We'll help you look for coverage that fits your health and budget." },
+    { q: "Which life insurance plans does Policy Bear offer?", a: "Two: InstaBrain Final Expense, with $5,000 to $50,000 of coverage, and InstaBrain Guaranteed Issue, with $5,000 to $25,000 of coverage. Both are for ages 50 to 85." },
+    { q: "Do I need a medical exam?", a: "No medical exam is required for Final Expense. Guaranteed Issue goes a step further: approval is guaranteed and there are no health questions." },
+    { q: "What does a graded death benefit mean?", a: "With Guaranteed Issue, the benefit is graded during the first three years of the policy and the full benefit is paid from year four onward. Your agent will explain exactly what is paid in those early years before you apply." },
+    { q: "What if I don't qualify for Final Expense?", a: "When applicable, your application can switch to Guaranteed Issue automatically, so you can still get covered." },
+    { q: "Will my premium go up?", a: "Final Expense premiums are guaranteed for life." },
     { q: "Does it cost anything to work with Policy Bear?", a: "No. Our help is free — we're paid by the insurance companies, not by you." },
   ],
   quote: {
     title: "Let's protect what matters most",
-    intro: "Tell us a little about who you're protecting and a licensed agent will show you your options — no pressure, no obligation.",
+    intro: "Tell us a little about yourself and a licensed agent will walk you through both plans — no pressure, no obligation.",
     type: "life",
     sourcePage: "Life insurance",
   },

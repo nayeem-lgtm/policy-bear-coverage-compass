@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, CircleCheck, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import type { InsuranceType } from "@/lib/site";
 import { FaqSection, PageHero, QuoteSection, SectionHeading, type Faq } from "./sections";
@@ -17,7 +17,19 @@ export type ProductContent = {
     intro: string;
     items: readonly { name: string; text: string; tag: string }[];
   };
+  /** When set, replaces the options grid with detailed plan cards. */
+  plans?: readonly {
+    name: string;
+    tag: string;
+    summary: string;
+    amount: string;
+    ages: string;
+    features: readonly string[];
+    featured?: boolean;
+    badge?: string;
+  }[];
   help: {
+    eyebrow?: string;
     title: string;
     intro: string;
     items: readonly { title: string; text: string; points: readonly string[] }[];
@@ -29,7 +41,7 @@ export type ProductContent = {
 };
 
 export function ProductPage({ content, children }: { content: ProductContent; children?: ReactNode }) {
-  const { options, help } = content;
+  const { options, help, plans } = content;
   return (
     <>
       <PageHero
@@ -44,23 +56,88 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
       <section className="py-20">
         <div className="container-page">
           <SectionHeading eyebrow={options.eyebrow} title={options.title} intro={options.intro} />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {options.items.map((o) => (
-              <article key={o.name} className="flex flex-col rounded-2xl border border-border bg-card p-7">
-                <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                  {o.tag}
-                </span>
-                <h3 className="mt-4 text-xl font-bold text-foreground">{o.name}</h3>
-                <p className="mt-2.5 leading-relaxed text-muted-foreground">{o.text}</p>
-              </article>
-            ))}
-          </div>
+          {plans ? (
+            <div className="mx-auto mt-12 grid max-w-5xl gap-7 md:grid-cols-2">
+              {plans.map((plan) => (
+                <article
+                  key={plan.name}
+                  className={
+                    plan.featured
+                      ? "relative flex flex-col rounded-3xl border-2 border-primary bg-card p-7 shadow-lift sm:p-9"
+                      : "relative flex flex-col rounded-3xl border-2 border-border bg-card p-7 sm:p-9"
+                  }
+                >
+                  {plan.badge ? (
+                    <span className="absolute -top-3.5 right-7 rounded-full bg-sun px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-sun-foreground shadow-soft">
+                      {plan.badge}
+                    </span>
+                  ) : null}
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+                    <span
+                      className={
+                        plan.featured
+                          ? "grid size-14 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground"
+                          : "grid size-14 shrink-0 place-items-center rounded-2xl bg-accent text-primary"
+                      }
+                    >
+                      <ShieldCheck className="size-7" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-wider text-primary">{plan.tag}</p>
+                      <h3 className="mt-1 text-2xl font-extrabold text-foreground">{plan.name}</h3>
+                    </div>
+                  </div>
+                  <p className="mt-5 leading-relaxed text-muted-foreground">{plan.summary}</p>
+                  <dl className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] gap-4 rounded-2xl bg-accent/70 p-5">
+                    <div className="min-w-0">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Coverage</dt>
+                      <dd className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl">{plan.amount}</dd>
+                    </div>
+                    <div className="border-l border-border pl-4">
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Ages</dt>
+                      <dd className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl">{plan.ages}</dd>
+                    </div>
+                  </dl>
+                  <ul className="mt-6 flex-1 space-y-3.5">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex gap-3 font-medium text-foreground/90">
+                        <CircleCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#quote"
+                    className={
+                      plan.featured
+                        ? "btn-sun mt-8 inline-flex h-13 items-center justify-center rounded-xl text-base font-bold transition-transform hover:-translate-y-0.5"
+                        : "mt-8 inline-flex h-13 items-center justify-center rounded-xl border-2 border-primary/30 text-base font-bold text-primary transition-colors hover:bg-accent"
+                    }
+                  >
+                    Get a free quote
+                  </a>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {options.items.map((o) => (
+                <article key={o.name} className="flex flex-col rounded-2xl border border-border bg-card p-7">
+                  <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                    {o.tag}
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold text-foreground">{o.name}</h3>
+                  <p className="mt-2.5 leading-relaxed text-muted-foreground">{o.text}</p>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       <section className="border-y border-border bg-surface py-20">
         <div className="container-page">
-          <SectionHeading eyebrow="Who we help" title={help.title} intro={help.intro} />
+          <SectionHeading eyebrow={help.eyebrow ?? "Who we help"} title={help.title} intro={help.intro} />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {help.items.map((h) => (
               <article key={h.title} className="rounded-2xl border border-border bg-card p-8">

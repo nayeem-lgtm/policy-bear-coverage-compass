@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const choices = [
   { value: "health", label: "Health", hint: "ACA plans", icon: HeartPulse },
-  { value: "life", label: "Life", hint: "Family protection", icon: HandHeart },
+  { value: "life", label: "Life", hint: "Final expense", icon: HandHeart },
   { value: "auto", label: "Auto", hint: "Car coverage", icon: CarFront },
 ] as const;
 

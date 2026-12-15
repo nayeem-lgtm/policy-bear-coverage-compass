@@ -37,3 +37,4 @@ use the editor.
 - Mascot images are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
 - Every page top is `PageHero` (photo band + overlapping `QuickQuote` card); `QuickQuote` completes the whole request inside the card (needs, details, confirmation) through `submitQuoteRequest` and never navigates away. Why: the user wants the flow to stay on the page.
 - Visual tokens and the `marker` / `btn-sun` utilities live in `src/styles.css`; headings and body share one font token. Why: the look follows the final-expense reference and must stay consistent.
+- A product page with `plans` in its `ProductContent` shows detailed plan cards instead of the generic options grid. Why: lines with a fixed product list (life) need coverage, ages and features per plan.
