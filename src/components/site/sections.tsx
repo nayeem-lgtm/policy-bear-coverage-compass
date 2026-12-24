@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, CarFront, Check, HeartPulse, Phone, ShieldCheck, Star } from "lucide-react";
+import { ArrowUpRight, CarFront, Check, HandHeart, HeartPulse, Phone, ShieldCheck, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Accordion,
@@ -125,34 +125,46 @@ export function PageHero({
           <p className="enter-2 mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/90 sm:text-xl">{intro}</p>
         </div>
       </div>
-      <div className="container-page relative -mt-24 sm:-mt-32">
-        <div aria-hidden="true" data-testid="quote-watermarks" className="pointer-events-none absolute inset-x-0 top-40 hidden h-80 select-none lg:block">
+      <div className="relative overflow-x-clip">
+        <div aria-hidden="true" className="quote-dots pointer-events-none absolute inset-0 select-none" />
+        <div
+          aria-hidden="true"
+          data-testid="quote-watermarks"
+          className="pointer-events-none absolute inset-x-0 top-24 hidden h-80 select-none md:block"
+        >
           <div className="quote-watermark absolute left-0 top-0 grid h-full w-[calc((100%_-_42rem)_/_2)] place-items-center">
-            <div className="relative grid size-44 place-items-center rounded-full border border-primary/10 xl:size-52">
-              <span className="absolute -inset-5 rounded-full border border-primary/5" />
-              <ShieldCheck className="size-28 -rotate-12 text-primary/10 xl:size-36" strokeWidth={0.8} />
-              <HeartPulse className="absolute -right-1 bottom-0 size-14 rotate-12 text-primary/15" strokeWidth={1} />
-              <span className="absolute left-1 top-2 size-3 rounded-full bg-sun/40" />
+            <div className="relative grid size-40 place-items-center rounded-full border border-primary/20 bg-primary/[0.04] lg:size-52 xl:size-60">
+              <span className="absolute -inset-5 rounded-full border border-dashed border-primary/15" />
+              <span className="absolute inset-4 rounded-full border border-primary/15" />
+              <ShieldCheck className="size-20 -rotate-12 text-primary/25 lg:size-28 xl:size-32" strokeWidth={1.25} />
+              <span className="absolute -right-2 bottom-3 grid size-12 place-items-center rounded-2xl border border-primary/20 bg-background/90 shadow-soft lg:size-14">
+                <HeartPulse className="size-6 rotate-6 text-primary/40 lg:size-7" strokeWidth={1.5} />
+              </span>
+              <span className="absolute -left-1 top-6 size-3.5 rounded-full bg-sun/70 ring-4 ring-sun/20" />
             </div>
           </div>
-          <div className="quote-watermark absolute right-0 top-5 grid h-full w-[calc((100%_-_42rem)_/_2)] place-items-center">
-            <div className="relative grid size-44 place-items-center rounded-full border border-primary/10 xl:size-52">
-              <span className="absolute -inset-5 rounded-full border border-primary/5" />
-              <CarFront className="size-28 rotate-12 text-primary/10 xl:size-36" strokeWidth={0.8} />
-              <ShieldCheck className="absolute -left-1 top-0 size-14 -rotate-12 text-primary/15" strokeWidth={1} />
-              <span className="absolute bottom-2 right-1 size-3 rounded-full bg-sun/40" />
+          <div className="quote-watermark absolute right-0 top-0 grid h-full w-[calc((100%_-_42rem)_/_2)] place-items-center">
+            <div className="relative grid size-40 place-items-center rounded-full border border-primary/20 bg-primary/[0.04] lg:size-52 xl:size-60">
+              <span className="absolute -inset-5 rounded-full border border-dashed border-primary/15" />
+              <span className="absolute inset-4 rounded-full border border-primary/15" />
+              <CarFront className="size-20 rotate-12 text-primary/25 lg:size-28 xl:size-32" strokeWidth={1.25} />
+              <span className="absolute -left-2 top-3 grid size-12 place-items-center rounded-2xl border border-primary/20 bg-background/90 shadow-soft lg:size-14">
+                <HandHeart className="size-6 -rotate-6 text-primary/40 lg:size-7" strokeWidth={1.5} />
+              </span>
+              <span className="absolute -right-1 bottom-6 size-3.5 rounded-full bg-sun/70 ring-4 ring-sun/20" />
             </div>
           </div>
         </div>
-        <div className="enter-3 relative">
-          <QuickQuote {...(defaultType ? { defaultType } : {})} />
-        </div>
-        <p className="mx-auto mt-7 max-w-xl text-center text-base font-medium leading-relaxed text-foreground sm:text-xl">
+        <div className="container-page relative -mt-24 sm:-mt-32">
+          <div className="enter-3 relative z-10">
+            <QuickQuote {...(defaultType ? { defaultType } : {})} />
+          </div>
+          <p className="relative z-10 mx-auto mt-7 max-w-xl text-center text-base font-medium leading-relaxed text-foreground sm:text-xl">
           Real <span className="font-bold text-primary">licensed agents</span> with{" "}
           <mark className="marker bg-transparent text-foreground">100% free help</mark> and{" "}
           <mark className="marker bg-transparent text-foreground">no sales pressure</mark>.
         </p>
-        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-muted-foreground">
+          <ul className="relative z-10 mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
           {points.map((p) => (
             <li key={p} className="flex items-center gap-2">
               <Check className="size-4 text-primary" aria-hidden />
@@ -160,8 +172,9 @@ export function PageHero({
             </li>
           ))}
         </ul>
-        <div className="mt-4">
-          <Rating />
+          <div className="relative z-10 mt-4">
+            <Rating />
+          </div>
         </div>
       </div>
     </section>
