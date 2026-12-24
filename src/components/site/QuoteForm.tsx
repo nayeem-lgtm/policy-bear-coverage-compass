@@ -142,7 +142,7 @@ export function QuoteForm({
       ) : null}
       <label
         htmlFor="q-consent"
-        className="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border-2 border-border bg-card p-3.5 transition-colors has-[:checked]:border-primary/45 has-[:checked]:bg-accent hover:border-primary/40"
+        className="mt-6 flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-border bg-card p-3 transition-colors has-[:checked]:border-primary/45 has-[:checked]:bg-accent hover:border-primary/40"
       >
         <input
           id="q-consent"

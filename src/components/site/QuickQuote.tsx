@@ -299,7 +299,7 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
             <label
               htmlFor="quick-consent"
               className={cn(
-                "mt-5 flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3.5 transition-colors",
+                "mt-5 flex cursor-pointer items-start gap-2.5 rounded-xl border-2 p-3 transition-colors",
                 consent
                   ? "border-primary/45 bg-accent"
                   : errors.consent
