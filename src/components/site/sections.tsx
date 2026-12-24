@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Phone, Star } from "lucide-react";
+import { ArrowUpRight, CarFront, Check, HeartPulse, Phone, ShieldCheck, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Accordion,
@@ -125,7 +125,25 @@ export function PageHero({
           <p className="enter-2 mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/90 sm:text-xl">{intro}</p>
         </div>
       </div>
-      <div className="container-page -mt-24 sm:-mt-32">
+      <div className="container-page relative -mt-24 sm:-mt-32">
+        <div aria-hidden="true" data-testid="quote-watermarks" className="pointer-events-none absolute inset-x-0 top-40 hidden h-80 select-none lg:block">
+          <div className="quote-watermark absolute left-0 top-0 grid h-full w-[calc((100%_-_42rem)_/_2)] place-items-center">
+            <div className="relative grid size-44 place-items-center rounded-full border border-primary/10 xl:size-52">
+              <span className="absolute -inset-5 rounded-full border border-primary/5" />
+              <ShieldCheck className="size-28 -rotate-12 text-primary/10 xl:size-36" strokeWidth={0.8} />
+              <HeartPulse className="absolute -right-1 bottom-0 size-14 rotate-12 text-primary/15" strokeWidth={1} />
+              <span className="absolute left-1 top-2 size-3 rounded-full bg-sun/40" />
+            </div>
+          </div>
+          <div className="quote-watermark absolute right-0 top-5 grid h-full w-[calc((100%_-_42rem)_/_2)] place-items-center">
+            <div className="relative grid size-44 place-items-center rounded-full border border-primary/10 xl:size-52">
+              <span className="absolute -inset-5 rounded-full border border-primary/5" />
+              <CarFront className="size-28 rotate-12 text-primary/10 xl:size-36" strokeWidth={0.8} />
+              <ShieldCheck className="absolute -left-1 top-0 size-14 -rotate-12 text-primary/15" strokeWidth={1} />
+              <span className="absolute bottom-2 right-1 size-3 rounded-full bg-sun/40" />
+            </div>
+          </div>
+        </div>
         <div className="enter-3 relative">
           <QuickQuote {...(defaultType ? { defaultType } : {})} />
         </div>

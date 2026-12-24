@@ -286,6 +286,10 @@ html {
   animation: settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@utility quote-watermark {
+  background: radial-gradient(ellipse at center, color-mix(in oklab, var(--primary) 4%, transparent), transparent 68%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
