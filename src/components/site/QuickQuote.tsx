@@ -102,15 +102,15 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
         onSubmit={onSubmit}
         noValidate
         aria-label="Free quote"
-        className="relative rounded-3xl bg-card p-5 text-card-foreground shadow-lift sm:p-8"
+        className="relative rounded-3xl bg-card p-4 text-card-foreground shadow-lift sm:p-8"
       >
-        <ol className="flex flex-wrap justify-center gap-2 text-[11px] font-semibold sm:text-xs">
+        <ol className="grid grid-cols-3 gap-1 text-[10px] font-semibold sm:gap-2 sm:text-xs">
           {steps.map((s, i) => (
             <li
               key={s}
               aria-current={i === step ? "step" : undefined}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors",
+                "inline-flex items-center justify-center gap-1 rounded-full px-1 py-1.5 transition-colors sm:gap-1.5 sm:px-2.5",
                 i === step
                   ? "bg-primary text-primary-foreground shadow-soft"
                   : i < step
@@ -157,7 +157,7 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
                     <label
                       key={c.value}
                       className={cn(
-                        "group relative flex cursor-pointer flex-col items-center rounded-2xl border-2 px-2 py-4 text-center transition-all duration-200 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:py-6",
+                        "quote-choice group relative flex cursor-pointer flex-col items-center rounded-2xl border-2 px-1 py-3 text-center transition-all duration-200 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:px-2 sm:py-6",
                         active
                           ? "-translate-y-1 border-primary bg-linear-to-b from-primary to-primary/85 text-primary-foreground shadow-lift"
                           : "border-border bg-card text-foreground hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft",
@@ -178,13 +178,13 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
                       ) : null}
                       <span
                         className={cn(
-                          "grid size-14 place-items-center rounded-2xl transition-colors sm:size-18",
+                          "grid size-12 place-items-center rounded-2xl transition-colors sm:size-18",
                           active
                             ? "bg-primary-foreground/15 text-primary-foreground"
                             : "bg-accent text-primary group-hover:bg-primary/10",
                         )}
                       >
-                        <Icon className="size-7 sm:size-9" strokeWidth={1.75} aria-hidden />
+                        <Icon className="size-6 sm:size-9" strokeWidth={1.75} aria-hidden />
                       </span>
                       <span className="mt-3 block text-base font-extrabold sm:text-lg">{c.label}</span>
                       <span
@@ -339,11 +339,11 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
                 {errors.consent}
               </p>
             ) : null}
-            <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+            <div className="mt-5 grid grid-cols-1 gap-2 min-[420px]:grid-cols-[auto_minmax(0,1fr)] min-[420px]:gap-3">
               <button
                 type="button"
                 onClick={() => setStep(0)}
-                className="inline-flex h-14 items-center gap-2 rounded-xl border-2 border-border px-4 font-bold text-foreground hover:bg-accent"
+                className="order-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-border px-4 font-bold text-foreground hover:bg-accent min-[420px]:order-none min-[420px]:h-14"
               >
                 <ArrowLeft className="size-4" aria-hidden />
                 Back
@@ -351,7 +351,7 @@ export function QuickQuote({ defaultType = "health" }: { defaultType?: Insurance
               <button
                 type="submit"
                 disabled={mutation.isPending}
-                className="btn-sun inline-flex h-14 items-center justify-center gap-2 rounded-xl text-lg font-bold transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+                className="btn-sun inline-flex h-14 items-center justify-center gap-2 rounded-xl px-2 text-base font-bold transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 sm:text-lg"
               >
                 {mutation.isPending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
                 {mutation.isPending ? "Sending…" : "Get my free quote"}

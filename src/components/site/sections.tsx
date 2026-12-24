@@ -28,8 +28,8 @@ export function SectionHeading({
       {eyebrow ? (
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">{eyebrow}</p>
       ) : null}
-      <h2 className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-[2.5rem]">{title}</h2>
-      {intro ? <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{intro}</p> : null}
+      <h2 className="mt-3 text-[1.75rem] font-bold leading-tight text-foreground sm:text-[2.5rem]">{title}</h2>
+      {intro ? <p className="mt-4 text-base leading-relaxed sm:text-lg text-muted-foreground">{intro}</p> : null}
     </div>
   );
 }
@@ -76,7 +76,7 @@ export function CallCta() {
 
 export function Rating() {
   return (
-    <div className="flex items-center justify-center gap-3 text-sm text-muted-foreground">
+    <div className="flex items-center justify-center flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground sm:text-sm">
       <span className="flex gap-0.5" aria-hidden>
         {[0, 1, 2, 3, 4].map((i) => (
           <Star key={i} className="size-4 fill-sun text-sun" />
@@ -106,7 +106,7 @@ export function PageHero({
   defaultType?: InsuranceType;
 }) {
   return (
-    <section className="bg-linear-to-b from-surface to-background pb-14">
+    <section className="bg-linear-to-b from-surface to-background pb-10 sm:pb-14">
       <div className="relative isolate overflow-hidden bg-navy-deep">
         <img
           src={photo}
@@ -117,24 +117,24 @@ export function PageHero({
           className="hero-photo absolute inset-0 -z-10 size-full object-cover object-[center_25%]"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-navy-deep/75 via-navy-deep/60 to-navy-deep/80" aria-hidden />
-        <div className="container-page pb-40 pt-14 text-center sm:pb-44 sm:pt-16">
-          <h1 className="enter mx-auto max-w-4xl text-4xl font-extrabold leading-[1.1] text-primary-foreground sm:text-5xl lg:text-[3.25rem]">
+        <div className="container-page pb-32 pt-9 text-center sm:pb-44 sm:pt-16">
+          <h1 className="enter mx-auto max-w-4xl text-[2rem] font-extrabold leading-[1.12] text-primary-foreground sm:text-5xl lg:text-[3.25rem]">
             {title}
             <span className="text-sun">{accent}</span>
           </h1>
-          <p className="enter-2 mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-primary-foreground/90 sm:text-xl">{intro}</p>
+          <p className="enter-2 mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/90 sm:text-xl">{intro}</p>
         </div>
       </div>
-      <div className="container-page -mt-28 sm:-mt-32">
+      <div className="container-page -mt-24 sm:-mt-32">
         <div className="enter-3 relative">
           <QuickQuote {...(defaultType ? { defaultType } : {})} />
         </div>
-        <p className="mx-auto mt-9 max-w-xl text-center text-lg font-medium leading-relaxed text-foreground sm:text-xl">
+        <p className="mx-auto mt-7 max-w-xl text-center text-base font-medium leading-relaxed text-foreground sm:text-xl">
           Real <span className="font-bold text-primary">licensed agents</span> with{" "}
           <mark className="marker bg-transparent text-foreground">100% free help</mark> and{" "}
           <mark className="marker bg-transparent text-foreground">no sales pressure</mark>.
         </p>
-        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-muted-foreground">
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-muted-foreground">
           {points.map((p) => (
             <li key={p} className="flex items-center gap-2">
               <Check className="size-4 text-primary" aria-hidden />
@@ -186,18 +186,18 @@ export function FaqSection({
   ctaWord?: string;
 }) {
   return (
-    <section className="border-t border-border bg-surface py-16">
+    <section className="border-t border-border bg-surface py-12 sm:py-16">
       <div className="container-page max-w-5xl">
-        <div className="grid items-start gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
-          <div className="mx-auto w-full max-w-xs md:sticky md:top-28 md:max-w-none">
+        <div className="grid items-start gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+          <div className="mx-auto w-full max-w-[200px] md:sticky md:top-28 md:max-w-none">
             <BearArt image={image} alt={imageAlt} />
           </div>
           <div data-reveal="1">
-            <h2 className="text-3xl font-bold text-foreground">{title}</h2>
-            <Accordion type="single" collapsible className="mt-8 border-t border-border">
+            <h2 className="text-[1.75rem] font-bold text-foreground sm:text-3xl">{title}</h2>
+            <Accordion type="single" collapsible className="mt-5 border-t border-border">
               {faqs.map((f, i) => (
                 <AccordionItem key={f.q} value={`faq-${i}`} className="border-b border-border">
-                  <AccordionTrigger className="py-5 text-base font-semibold text-foreground hover:no-underline [&>svg]:text-primary">
+                  <AccordionTrigger className="gap-4 py-4 text-base font-semibold text-foreground hover:no-underline [&>svg]:text-primary">
                     {f.q}
                   </AccordionTrigger>
                   <AccordionContent className="text-base leading-relaxed text-muted-foreground">
@@ -208,7 +208,7 @@ export function FaqSection({
             </Accordion>
           </div>
         </div>
-        <div data-reveal className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-border pt-8 sm:flex-row sm:items-center">
+        <div data-reveal className="mt-8 flex flex-col sm:mt-12 items-start justify-between gap-6 border-t border-border pt-8 sm:flex-row sm:items-center">
           <p className="text-xl font-bold text-foreground sm:text-2xl">
             Find a starting point for your{" "}
             <mark className="marker bg-transparent text-foreground">{ctaWord}</mark> coverage.
@@ -243,16 +243,16 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="py-20">
+    <section className="py-12 sm:py-20">
       <div className="container-page">
         <SectionHeading
           eyebrow="Reviews"
           title="What our clients say"
           intro="Real stories from real people who found the right coverage with Policy Bear."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid sm:mt-12 gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
-            <figure key={t.name} data-reveal={i} className="flex flex-col rounded-2xl border border-border bg-card p-7">
+            <figure key={t.name} data-reveal={i} className="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-7">
               <div className="flex gap-0.5" aria-label="5 out of 5 stars">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="size-4 fill-sun text-sun" aria-hidden />
@@ -290,8 +290,8 @@ export function QuoteSection({
   sourcePage: string;
 }) {
   return (
-    <section id="quote" className="scroll-mt-28 border-y border-border bg-linear-to-b from-accent/70 to-surface py-20">
-      <div className="container-page grid items-center gap-12 lg:grid-cols-2">
+    <section id="quote" className="scroll-mt-28 border-y border-border bg-linear-to-b from-accent/70 to-surface py-12 sm:py-20">
+      <div className="container-page grid items-center gap-8 lg:grid-cols-2">
         <div>
           <SectionHeading eyebrow="Free quote" title={title} intro={intro} align="left" />
           <ul className="mt-8 space-y-4 text-base text-foreground/90">
@@ -341,16 +341,16 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="py-20">
+    <section className="py-12 sm:py-20">
       <div className="container-page">
         <SectionHeading
           eyebrow="How it works"
           title="Coverage in three simple steps"
           intro="No jargon, no pressure — just a clear path from questions to coverage."
         />
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
+        <ol className="mt-8 grid sm:mt-12 gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft">
+            <li key={s.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-5 sm:p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft">
               <span className="grid size-11 place-items-center rounded-xl bg-primary text-lg font-extrabold text-primary-foreground">
                 {i + 1}
               </span>

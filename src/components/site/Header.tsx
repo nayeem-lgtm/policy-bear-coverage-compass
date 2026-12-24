@@ -23,10 +23,10 @@ export function HeaderCall() {
       <span className="hidden text-xs font-semibold text-foreground sm:block sm:text-sm">
         Want To Speak Live?
       </span>
-      <strong className="text-base font-extrabold tracking-tight text-primary group-hover:underline sm:text-[1.7rem] sm:leading-8">
+      <strong className="text-sm font-extrabold tracking-tight text-primary group-hover:underline min-[360px]:text-base sm:text-[1.7rem] sm:leading-8">
         {site.phoneDisplay}
       </strong>
-      <span className="mt-0.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground sm:text-xs">
+      <span className="mt-0.5 inline-flex items-center gap-1.5 text-[9px] font-medium text-muted-foreground min-[360px]:text-[10px] sm:text-xs">
         <span className="size-1.5 rounded-full bg-leaf ring-4 ring-leaf/20" aria-hidden />
         Licensed Agents Available
       </span>
@@ -38,7 +38,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="container-page flex h-[78px] items-center gap-2 sm:h-[94px] sm:gap-4 lg:gap-8">
+      <div className="container-page flex h-[72px] items-center gap-1 min-[360px]:gap-2 sm:h-[94px] sm:gap-4 lg:gap-8">
         <Link to="/" aria-label="PolicyBear home" onClick={() => setOpen(false)} className="shrink-0">
           <Logo />
         </Link>
@@ -54,13 +54,14 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex items-center gap-1 min-[360px]:gap-2 sm:gap-3">
           <HeaderCall />
           <button
             type="button"
-            className="grid size-10 shrink-0 place-items-center rounded-lg border border-border text-foreground hover:bg-accent lg:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-accent active:bg-accent lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -68,14 +69,15 @@ export function Header() {
         </div>
       </div>
       {open ? (
-        <nav aria-label="Mobile" className="border-t border-border bg-background lg:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile" className="menu-enter absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-y border-border bg-background shadow-lift lg:hidden">
           <div className="container-page flex flex-col gap-1 py-4">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-4 py-3 text-base font-semibold text-foreground hover:bg-accent"
+                className="rounded-lg px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-accent active:bg-accent"
+                activeProps={{ className: "bg-accent text-primary" }}
               >
                 {l.full}
               </Link>

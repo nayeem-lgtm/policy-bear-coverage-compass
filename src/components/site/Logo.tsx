@@ -8,7 +8,7 @@ export function Logo({ className }: { className?: string }) {
       alt="PolicyBear"
       width={620}
       height={120}
-      className={cn("h-6 w-auto sm:h-10", className)}
+      className={cn("h-5 w-auto min-[360px]:h-6 sm:h-10", className)}
     />
   );
 }

@@ -136,14 +136,14 @@ function Index() {
         photo={homePhoto.url}
       />
 
-      <section className="pb-20 pt-6">
+      <section className="pb-12 sm:pb-20 pt-6">
         <div className="container-page">
           <SectionHeading
             eyebrow="What we cover"
             title="One agency for the coverage that matters most"
             intro="Start with what you need today. Your agent can look after the rest whenever you're ready."
           />
-          <div className="mt-12 grid gap-7 lg:grid-cols-3">
+          <div className="mt-8 grid sm:mt-12 gap-7 lg:grid-cols-3">
             {products.map((p, i) => (
               <Link
                 key={p.to}
@@ -151,7 +151,7 @@ function Index() {
                 data-reveal={i}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-linear-to-b from-accent to-surface">
+                <div className="relative aspect-[16/10] overflow-hidden lg:aspect-[4/3] bg-linear-to-b from-accent to-surface">
                   <span
                     className="absolute left-1/2 top-[18%] aspect-square w-[72%] -translate-x-1/2 rounded-full bg-linear-to-b from-highlight/70 to-sun transition-transform duration-500 group-hover:scale-105"
                     aria-hidden
@@ -168,7 +168,7 @@ function Index() {
                     <p.icon className="size-6" aria-hidden />
                   </span>
                 </div>
-                <div className="flex flex-1 flex-col p-7">
+                <div className="flex flex-1 flex-col p-5 sm:p-7">
                   <h3 className="text-2xl font-bold text-foreground">{p.name}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{p.text}</p>
                   <ul className="mt-5 flex-1 space-y-2.5">
@@ -190,14 +190,14 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface py-16">
+      <section className="border-y border-border bg-surface py-12 sm:py-16">
         <div className="container-page">
           <h2 data-reveal className="text-center text-3xl font-bold text-foreground sm:text-4xl">
             Here's why Policy Bear is your trusted advocate
           </h2>
-          <dl className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
             {stats.map((s, i) => (
-              <div key={s.label} data-reveal={i} className="rounded-2xl border border-border bg-card p-6 text-center">
+              <div key={s.label} data-reveal={i} className="rounded-2xl border border-border bg-card p-4 text-center sm:p-6">
                 <dd className="font-display text-4xl font-extrabold text-foreground sm:text-5xl">{s.value}</dd>
                 <dt className="mt-2 text-sm font-medium text-muted-foreground">{s.label}</dt>
               </div>
@@ -206,7 +206,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow="The difference"
@@ -224,11 +224,11 @@ function Index() {
                 <div className="p-5 font-display text-lg font-bold text-foreground">{row.feature}</div>
                 <div className="flex gap-3 bg-accent/60 p-5 text-foreground/90">
                   <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                  <span><span className="sr-only">Policy Bear: </span>{row.us}</span>
+                  <span><span className="mb-1 block text-xs font-bold uppercase tracking-wide text-primary md:sr-only">Policy Bear: </span>{row.us}</span>
                 </div>
                 <div className="flex gap-3 p-5 text-muted-foreground">
                   <X className="mt-0.5 size-5 shrink-0 text-destructive/70" aria-hidden />
-                  <span><span className="sr-only">Other providers: </span>{row.them}</span>
+                  <span><span className="mb-1 block text-xs font-bold uppercase tracking-wide md:sr-only">Other providers: </span>{row.them}</span>
                 </div>
               </div>
             ))}

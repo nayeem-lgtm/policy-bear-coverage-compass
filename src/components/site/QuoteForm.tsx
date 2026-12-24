@@ -70,7 +70,7 @@ export function QuoteForm({
 
   if (mutation.isSuccess && !failed) {
     return (
-      <div role="status" className="rounded-2xl border border-border bg-card p-8 text-center shadow-lift sm:p-10">
+      <div role="status" className="enter rounded-2xl border border-border bg-card p-5 text-center shadow-lift sm:p-10">
         <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden />
         <h3 className="mt-4 text-2xl font-bold text-foreground">Thanks — we got your request</h3>
         <p className="mt-3 text-muted-foreground">
@@ -87,7 +87,7 @@ export function QuoteForm({
 
   const fieldClass = "mt-1.5 h-12 rounded-xl bg-background text-base";
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-lift sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="min-w-0 rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-lift sm:p-8">
       <h3 className="text-2xl font-bold text-foreground">Get your free quote</h3>
       <p className="mt-1.5 text-sm text-muted-foreground">No cost, no obligation, no pressure.</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

@@ -1,52 +1,56 @@
 import { useEffect } from "react";
 
-const STEP_MS = 90;
+const STEP_MS = 70;
 
-/**
- * Fades up every `[data-reveal]` element as it scrolls into view.
- * `data-reveal="2"` delays it by two steps for a staggered group.
- * Content stays visible without JavaScript and for reduced-motion visitors.
- */
+/** One-time scroll entrances without changing React-owned DOM attributes. */
 export function useScrollReveal() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !("IntersectionObserver" in window) || !("animate" in Element.prototype)) return;
 
+    const seen = new WeakSet<HTMLElement>();
+    const animations = new Set<Animation>();
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
           io.unobserve(el);
-          const step = Number(el.dataset["reveal"]) || 0;
-          el.style.animationDelay = `${step * STEP_MS}ms`;
-          el.dataset["revealState"] = "shown";
-          el.addEventListener(
-            "animationend",
-            () => {
-              el.dataset["revealState"] = "done";
-              el.style.animationDelay = "";
+          if (motion.matches) continue;
+          const step = Math.min(Number(el.dataset["reveal"]) || 0, 3);
+          const animation = el.animate(
+            [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+            {
+              duration: window.innerWidth < 640 ? 450 : 650,
+              delay: step * STEP_MS,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "backwards",
             },
-            { once: true },
           );
+          animations.add(animation);
+          animation.onfinish = () => {
+            animations.delete(animation);
+            animation.cancel();
+          };
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.05 },
     );
 
-    let firstScan = true;
     const scan = () => {
-      const fresh = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-reveal-state])");
-      for (const el of fresh) {
-        // On first load, leave what is already on screen alone so nothing flashes.
-        if (firstScan && el.getBoundingClientRect().top < window.innerHeight) {
-          el.dataset["revealState"] = "done";
-          continue;
-        }
-        el.dataset["revealState"] = "hidden";
+      for (const el of document.querySelectorAll<HTMLElement>("[data-reveal]")) {
+        if (seen.has(el)) continue;
+        seen.add(el);
+        // Never hide existing content or animate the first screen during hydration.
+        if (el.getBoundingClientRect().top < window.innerHeight) continue;
         io.observe(el);
       }
-      firstScan = false;
+    };
+    const stopMotion = () => {
+      if (!motion.matches) return;
+      io.disconnect();
+      for (const animation of animations) animation.cancel();
+      animations.clear();
     };
 
     scan();
@@ -56,11 +60,14 @@ export function useScrollReveal() {
       frame = requestAnimationFrame(scan);
     });
     mo.observe(document.body, { childList: true, subtree: true });
+    motion.addEventListener("change", stopMotion);
 
     return () => {
       cancelAnimationFrame(frame);
       mo.disconnect();
       io.disconnect();
+      motion.removeEventListener("change", stopMotion);
+      for (const animation of animations) animation.cancel();
     };
   }, []);
 }

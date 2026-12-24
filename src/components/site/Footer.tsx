@@ -70,7 +70,7 @@ export function Footer() {
     <footer className="border-t border-border bg-surface text-foreground">
       <div className="container-page flex flex-col items-center gap-5 pb-5 pt-7 text-center">
         <Seals />
-        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center">
+        <nav aria-label="Footer" className="grid w-full grid-cols-2 items-center justify-center gap-x-1 sm:flex sm:flex-wrap">
           <Link to="/contact" hash="quote" className={linkClass}>Get a quote</Link>
           <Link to="/health-insurance" className={linkClass}>Health insurance</Link>
           <Link to="/life-insurance" className={linkClass}>Life insurance</Link>
@@ -98,7 +98,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`PolicyBear on ${s.label}`}
-                className="grid size-10 place-items-center rounded-lg text-primary hover:bg-accent"
+                className="grid size-11 place-items-center rounded-lg text-primary transition-colors hover:bg-accent active:bg-accent"
               >
                 <s.icon className="size-5" aria-hidden />
               </a>

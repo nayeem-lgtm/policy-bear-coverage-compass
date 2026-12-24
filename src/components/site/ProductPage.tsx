@@ -53,19 +53,19 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
         defaultType={content.quote.type}
       />
 
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow={options.eyebrow} title={options.title} intro={options.intro} />
           {plans ? (
-            <div className="mx-auto mt-12 grid max-w-5xl gap-7 md:grid-cols-2">
+            <div className="mx-auto mt-8 grid sm:mt-12 max-w-5xl gap-7 md:grid-cols-2">
               {plans.map((plan, i) => (
                 <article
                   key={plan.name}
                   data-reveal={i}
                   className={
                     plan.featured
-                      ? "relative flex flex-col rounded-3xl border-2 border-primary bg-card p-7 shadow-lift sm:p-9"
-                      : "relative flex flex-col rounded-3xl border-2 border-border bg-card p-7 sm:p-9"
+                      ? "relative flex flex-col rounded-3xl border-2 border-primary bg-card p-5 shadow-lift sm:p-9"
+                      : "relative flex flex-col rounded-3xl border-2 border-border bg-card p-5 sm:p-9"
                   }
                 >
                   {plan.badge ? (
@@ -89,14 +89,14 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
                     </div>
                   </div>
                   <p className="mt-5 leading-relaxed text-muted-foreground">{plan.summary}</p>
-                  <dl className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] gap-4 rounded-2xl bg-accent/70 p-5">
+                  <dl className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-2xl bg-accent/70 p-3 sm:gap-4 sm:p-5">
                     <div className="min-w-0">
                       <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Coverage</dt>
-                      <dd className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl">{plan.amount}</dd>
+                      <dd className="mt-1 text-lg font-extrabold text-foreground sm:text-2xl">{plan.amount}</dd>
                     </div>
-                    <div className="border-l border-border pl-4">
+                    <div className="border-l border-border pl-3 sm:pl-4">
                       <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Ages</dt>
-                      <dd className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl">{plan.ages}</dd>
+                      <dd className="mt-1 text-lg font-extrabold text-foreground sm:text-2xl">{plan.ages}</dd>
                     </div>
                   </dl>
                   <ul className="mt-6 flex-1 space-y-3.5">
@@ -121,9 +121,9 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
               ))}
             </div>
           ) : (
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid sm:mt-12 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {options.items.map((o, i) => (
-                <article key={o.name} data-reveal={i} className="flex flex-col rounded-2xl border border-border bg-card p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft">
+                <article key={o.name} data-reveal={i} className="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-7 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft">
                   <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
                     {o.tag}
                   </span>
@@ -136,12 +136,12 @@ export function ProductPage({ content, children }: { content: ProductContent; ch
         </div>
       </section>
 
-      <section className="border-y border-border bg-surface py-20">
+      <section className="border-y border-border bg-surface py-12 sm:py-20">
         <div className="container-page">
           <SectionHeading eyebrow={help.eyebrow ?? "Who we help"} title={help.title} intro={help.intro} />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid sm:mt-12 gap-6 md:grid-cols-2">
             {help.items.map((h, i) => (
-              <article key={h.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-8">
+              <article key={h.title} data-reveal={i} className="rounded-2xl border border-border bg-card p-5 sm:p-8">
                 <h3 className="text-2xl font-bold text-foreground">{h.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{h.text}</p>
                 <ul className="mt-5 space-y-3">
